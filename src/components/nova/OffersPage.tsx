@@ -83,7 +83,7 @@ export function OffersPage() {
             <strong>Certifié Google Street View</strong> · des visites fiables et de haute qualité
           </p>
           <div className="hero__actions">
-            <a className="btn btn--gold" href="#taille-lieu">
+            <a className="btn btn--primary" href="#taille-lieu">
               Faites découvrir votre établissement
             </a>
             <a className="btn btn--ghost-dark" href="#devis">

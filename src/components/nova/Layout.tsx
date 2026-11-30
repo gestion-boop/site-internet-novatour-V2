@@ -84,7 +84,7 @@ export function SiteHeader({ active, overHero = false }: { active?: NavKey; over
           </a>
         ))}
       </nav>
-      <a className="btn btn--gold header-cta" href="/offres">
+      <a className="btn btn--primary header-cta" href="/offres">
         Espace professionnels
       </a>
       <button
@@ -109,7 +109,7 @@ export function SiteHeader({ active, overHero = false }: { active?: NavKey; over
             {item.label}
           </a>
         ))}
-        <a className="btn btn--gold" href="/offres" onClick={() => setOpen(false)}>
+        <a className="btn btn--primary" href="/offres" onClick={() => setOpen(false)}>
           Espace professionnels
         </a>
       </div>
@@ -128,7 +128,7 @@ export function SiteFooter() {
           </a>
           <p>
             La plateforme gratuite de découverte imaginée et développée par{" "}
-            <b className="gold">NovaVisio</b>.
+            <b className="accent-text">NovaVisio</b>.
           </p>
           <div className="social">
             <a

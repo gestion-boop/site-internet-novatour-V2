@@ -25,7 +25,9 @@ export function OffersSelector() {
         <p className="eyebrow">Créer votre visite virtuelle</p>
         <h2 id="venue-title">Quelle est la taille de votre lieu ?</h2>
         <p className="lead">
-          <b className="gold">La visite 360° est réalisée par NovaVisio directement chez vous.</b>{" "}
+          <b className="accent-text">
+            La visite 360° est réalisée par NovaVisio directement chez vous.
+          </b>{" "}
           La taille détermine la formule adaptée.
         </p>
         <div className="grid3">
@@ -46,7 +48,7 @@ export function OffersSelector() {
           ))}
         </div>
         <p className="note">
-          ⓘ <b className="gold">Créée par NovaVisio,</b> votre fiche est ensuite diffusée sur
+          ⓘ <b className="accent-text">Créée par NovaVisio,</b> votre fiche est ensuite diffusée sur
           NovaTour sous 48h.
         </p>
       </section>
@@ -60,9 +62,9 @@ export function OffersSelector() {
           <p className="eyebrow">Votre projet commence ici</p>
           <h2 id="quote-title">Natacha vous rappelle</h2>
           <p>
-            Indiquez vos coordonnées. <b className="gold">Natacha, de l’équipe NovaVisio,</b> vous
-            contactera pour comprendre votre activité, confirmer la solution et organiser la prise
-            de vue.
+            Indiquez vos coordonnées. <b className="accent-text">Natacha, de l’équipe NovaVisio,</b>{" "}
+            vous contactera pour comprendre votre activité, confirmer la solution et organiser la
+            prise de vue.
           </p>
           <p className="quote__summary">
             Votre sélection : <strong>{plan}</strong> · <strong>{size}</strong>
@@ -154,11 +156,11 @@ export function OffersSelector() {
           <label className="consent form__wide">
             <input type="checkbox" required name="Consentement" value="Accepté" />
             <span>
-              J’accepte d’être recontacté(e) par l’équipe <b className="gold">NovaVisio</b> au sujet
-              de ma demande.
+              J’accepte d’être recontacté(e) par l’équipe <b className="accent-text">NovaVisio</b>{" "}
+              au sujet de ma demande.
             </span>
           </label>
-          <button className="btn btn--gold form__wide" type="submit">
+          <button className="btn btn--primary form__wide" type="submit">
             Demander à être rappelé(e)
           </button>
         </form>

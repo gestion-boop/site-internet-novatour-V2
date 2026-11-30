@@ -23,7 +23,7 @@ export function LieuPage({ place }: { place: Place }) {
           <p className="lieu__city">
             <MapPin aria-hidden="true" /> {place.city}
           </p>
-          <a className="btn btn--gold" href={place.tourHref} target="_blank" rel="noreferrer">
+          <a className="btn btn--primary" href={place.tourHref} target="_blank" rel="noreferrer">
             Visiter en immersion 360°
           </a>
         </div>

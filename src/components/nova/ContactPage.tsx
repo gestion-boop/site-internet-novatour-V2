@@ -188,12 +188,12 @@ export function ContactPage() {
                   aria-describedby={errors.consent ? "error-consent" : undefined}
                 />
                 <label htmlFor="contact-consent">
-                  J’accepte d’être recontacté(e) par l’équipe <b className="gold">NovaVisio</b> au
-                  sujet de ma demande.
+                  J’accepte d’être recontacté(e) par l’équipe{" "}
+                  <b className="accent-text">NovaVisio</b> au sujet de ma demande.
                   {error("consent")}
                 </label>
               </div>
-              <button className="btn btn--gold form__wide" type="submit">
+              <button className="btn btn--primary form__wide" type="submit">
                 Envoyer ma demande
               </button>
             </form>

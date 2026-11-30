@@ -63,7 +63,7 @@ export function HomePage() {
             interactives, avec toutes les informations utiles au même endroit.
           </p>
           <div className="hero__actions">
-            <a className="btn btn--gold" href={APP_URL} target="_blank" rel="noreferrer">
+            <a className="btn btn--primary" href={APP_URL} target="_blank" rel="noreferrer">
               Découvrir NovaTour
             </a>
             <a className="btn btn--ghost" href="/offres">
@@ -142,7 +142,7 @@ export function HomePage() {
             <img src="/stays/expedia-logo.png" alt="Expedia" height="22" loading="lazy" />
             <img src="/stays/abritel-logo.png" alt="Abritel" height="22" loading="lazy" />
           </div>
-          <a className="btn btn--gold" href={STAYS_URL} target="_blank" rel="noreferrer">
+          <a className="btn btn--primary" href={STAYS_URL} target="_blank" rel="noreferrer">
             Voir les locations
           </a>
         </div>
@@ -208,7 +208,7 @@ export function HomePage() {
         <h2>Devenez visible en immersion 360°.</h2>
         <p>Une visite créée par NovaVisio, diffusée gratuitement sur NovaTour.</p>
         <div className="hero__actions">
-          <a className="btn btn--gold" href="/offres">
+          <a className="btn btn--primary" href="/offres">
             Découvrir nos offres
           </a>
           <a className="btn btn--ghost" href="/contact">
