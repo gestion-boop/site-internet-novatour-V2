@@ -26,7 +26,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.65; overflow-x: hidden; }
+body { margin: 0; background: var(--deep); color: #fff; font-family: var(--sans); font-size: 17px; line-height: 1.65; overflow-x: hidden; }
 body.menu-open { overflow: hidden; }
 img, video { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -324,3 +324,24 @@ em { font-style: italic; color: var(--accent); }
 .section--tint .place, .section--tint .card, .app__qr { color: var(--ink); }
 .section--tint .place h3, .app__qr strong, .app__qr h3 { color: var(--ink); }
 .app__qr span { color: var(--ink-soft); }
+
+/* ===== Fond dégradé sur tout le site ===== */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--grad); background-size: 160% 160%; animation: drift 18s ease-in-out infinite alternate; }
+.section, .section--tint, .app, .partners, .cta, .pagehead, .band, .site-footer { background: transparent !important; animation: none; }
+.site-footer { border-top: 1px solid rgba(255,255,255,0.14); background: rgba(4,24,29,0.35) !important; }
+.section--tint { background: rgba(255,255,255,0.05) !important; }
+.pagehead { background: transparent !important; }
+em, .accent-text { color: var(--hl); }
+.link, .eyebrow, .teal { color: var(--hl); }
+.section > .lead, .note, .empty, .lieu__city, .pick span { color: rgba(255,255,255,0.86); }
+.btn--ghost-dark { color: #fff; border-color: rgba(255,255,255,0.7); }
+.btn--ghost-dark:hover { background: #fff; color: var(--deep); }
+.card, .place, .facts li, .flow__chain li, .tags li, .quote__summary, .pick button, .badge, .app__qr, .form input, .form textarea { color: var(--ink); }
+.card em, .place em, .facts li em { color: var(--accent); }
+.card .accent-text, .place .accent-text, .card .link, .place .link { color: var(--accent); }
+.pick button.is-active { color: #fff; }
+.card p, .place__desc, .facts strong, .flow__chain small { color: var(--ink-soft); }
+.form label, .form span { color: rgba(255,255,255,0.92); }
+.form .form__error { color: #ff9b8f; }
+.card .form label, .card .form span, .card label { color: var(--ink); } .card .form .form__error { color: #c0392b; }
+.pagehead--split > div > p.badge, .pagehead p.badge { color: var(--ink); }
