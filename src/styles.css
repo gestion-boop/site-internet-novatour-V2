@@ -374,3 +374,11 @@ em, .accent-text { color: var(--hl); }
 .js .reveal.is-in :is(.card, .place, .partners__grid li, .facts li, .flow__chain li, .tags li, .app__steps li, .contact__side > *, .form > *, .band__inner > *):nth-child(n+6) { animation-delay: 0.6s; }
 @media (prefers-reduced-motion: reduce) { .js .reveal:not(.is-in) * { opacity: 1 !important; } }
 .section--tint { background: transparent !important; }
+
+/* ===== Retouches : cadres des logos en dégradé, plus de halo ===== */
+.partners__grid a { background: linear-gradient(160deg, #2a8d9c 0%, #0f5a66 45%, #07262c 100%); border-color: rgba(115,216,209,0.35); box-shadow: none; }
+.partners__grid a:hover { box-shadow: none; border-color: var(--hl); }
+.hero .btn--primary, .cta .btn--primary, .btn--primary, .btn--dark { animation: none; box-shadow: none; }
+.btn:hover { box-shadow: none; }
+.btn::after { display: none; }
+.card::before, .place::before { display: none; }
