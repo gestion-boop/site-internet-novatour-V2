@@ -19,6 +19,7 @@
   --sans: "Geist", "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
   --radius: 14px;
   --header-h: 76px;
+  color-scheme: light;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
