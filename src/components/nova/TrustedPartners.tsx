@@ -33,13 +33,12 @@ export function TrustedPartners() {
       <p className="eyebrow">Ils nous font confiance</p>
       <h2 id="trusted-title">Déjà présents sur NovaTour</h2>
       <p className="partners__lead">
-        {groups.length} segments, un seul endroit : restaurants, locations saisonnières, commerces, entreprises et tourisme.
+        Un seul endroit pour : restaurants, locations saisonnières, commerces, entreprises et tourisme.
       </p>
       {groups.map((group) => (
         <div className="partners__group" key={group.key}>
           <h3 className="partners__cat">
             <span>{group.label}</span>
-            <small>{group.items.length}</small>
           </h3>
           <ul className="partners__grid">
             {group.items.map((partner) => (
