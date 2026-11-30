@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import { BedDouble, House, ShoppingBag, Utensils } from "lucide-react";
-
-const APP_URL = "https://app.novatour.fr";
+import { APP_URL } from "./data";
 
 type PlaceFamily = "restaurant" | "stay" | "shop" | "pro";
 
 /** Mêmes pictogrammes que les filtres de l'application NovaTour. */
-const familyIcons = {
+export const familyIcons = {
   pro: House,
   restaurant: Utensils,
   shop: ShoppingBag,
@@ -70,13 +69,9 @@ export function LatestPlaces() {
           cache: "no-store",
           signal: controller.signal,
         });
-
         if (!response.ok) return;
-
         const payload = (await response.json()) as { places?: FeaturedPlace[] };
-        if (payload.places && payload.places.length > 0) {
-          setPlaces(payload.places);
-        }
+        if (payload.places && payload.places.length > 0) setPlaces(payload.places);
       } catch (error) {
         if (!controller.signal.aborted) {
           console.error("[NovaTour] Impossible d’actualiser les nouveautés", error);
@@ -85,15 +80,12 @@ export function LatestPlaces() {
     }
 
     void refreshPlaces();
-
-    // Re-synchronise dès que l'onglet redevient actif : les mises à jour faites
-    // côté back-office NovaTour apparaissent sans avoir à vider le cache.
+    // Les mises à jour du back-office apparaissent dès que l'onglet redevient actif.
     const onVisible = () => {
       if (document.visibilityState === "visible") void refreshPlaces();
     };
     document.addEventListener("visibilitychange", onVisible);
     window.addEventListener("focus", onVisible);
-
     return () => {
       controller.abort();
       document.removeEventListener("visibilitychange", onVisible);
@@ -102,48 +94,63 @@ export function LatestPlaces() {
   }, []);
 
   return (
-    <div className="places-grid" aria-live="polite">
-      {places.map((place) => {
-        const FamilyIcon = place.family ? familyIcons[place.family] : null;
-        return (
-          <a
-            className="place-card"
-            href={place.href}
-            key={place.id}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <figure className="place-card__media">
-              {place.coverUrl ? (
-                <img alt="" className="place-card__cover" loading="lazy" src={place.coverUrl} />
-              ) : (
-                <span className="place-card__cover place-card__cover--empty" aria-hidden="true" />
-              )}
-              <span className="place-card__badge">360°</span>
-              {place.logoUrl ? (
-                <img
-                  alt={`Logo ${place.title}`}
-                  className="place-card__logo"
-                  loading="lazy"
-                  src={place.logoUrl}
-                />
-              ) : null}
-            </figure>
-            <div className="place-card__body">
-              <p className="place-card__category">
-                {FamilyIcon ? <FamilyIcon aria-hidden="true" /> : null}
-                {place.category}
-              </p>
-              <h3 className="place-card__title">{place.title}</h3>
-              <p className="place-card__city">{place.city}</p>
-              <p className="place-card__desc">{place.description ?? ""}</p>
-              <span className="place-card__cta">
-                Visiter en immersion <span aria-hidden="true">→</span>
-              </span>
-            </div>
-          </a>
-        );
-      })}
+    <div className="places" aria-live="polite">
+      {places.map((place) => (
+        <PlaceCard
+          key={place.id}
+          href={place.href}
+          external
+          title={place.title}
+          city={place.city}
+          category={place.category}
+          family={place.family}
+          coverUrl={place.coverUrl}
+          logoUrl={place.logoUrl}
+          description={place.description}
+        />
+      ))}
     </div>
+  );
+}
+
+export function PlaceCard({
+  href,
+  external,
+  title,
+  city,
+  category,
+  family,
+  coverUrl,
+  logoUrl,
+  description,
+}: {
+  href: string;
+  external?: boolean;
+  title: string;
+  city: string;
+  category: string;
+  family?: PlaceFamily | null;
+  coverUrl: string | null;
+  logoUrl?: string | null;
+  description?: string | null;
+}) {
+  const FamilyIcon = family ? familyIcons[family] : null;
+  return (
+    <a className="place" href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+      <figure className="place__media">
+        {coverUrl ? <img alt="" loading="lazy" src={coverUrl} /> : <span className="place__empty" aria-hidden="true" />}
+        <span className="place__badge">360°</span>
+        {logoUrl ? <img alt={`Logo ${title}`} className="place__logo" loading="lazy" src={logoUrl} /> : null}
+      </figure>
+      <div className="place__body">
+        <p className="place__cat">
+          {FamilyIcon ? <FamilyIcon aria-hidden="true" /> : null}
+          {category} · {city}
+        </p>
+        <h3>{title}</h3>
+        {description ? <p className="place__desc">{description}</p> : null}
+        <span className="place__cta">Visiter en immersion →</span>
+      </div>
+    </a>
   );
 }
