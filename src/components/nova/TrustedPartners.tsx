@@ -2,10 +2,10 @@ import { partners, type Partner } from "./data";
 
 /** Catégories (celles de l'application NovaTour), dans l'ordre d'affichage. */
 const CATEGORIES: { key: string; label: string }[] = [
-  { key: "se restaurer", label: "Se restaurer" },
-  { key: "hébergements", label: "Hébergements" },
+  { key: "se restaurer", label: "Restaurants" },
+  { key: "hébergements", label: "Locations & hébergements (Airbnb, gîtes)" },
   { key: "commerces", label: "Commerces" },
-  { key: "professionnels", label: "Professionnels & entreprises" },
+  { key: "professionnels", label: "Entreprises & services" },
   { key: "tourismes", label: "Tourisme" },
 ];
 
@@ -33,7 +33,7 @@ export function TrustedPartners() {
       <p className="eyebrow">Ils nous font confiance</p>
       <h2 id="trusted-title">Déjà présents sur NovaTour</h2>
       <p className="partners__lead">
-        {groups.length} segments, un seul endroit : restauration, hébergements, commerces, entreprises et tourisme.
+        {groups.length} segments, un seul endroit : restaurants, locations saisonnières, commerces, entreprises et tourisme.
       </p>
       {groups.map((group) => (
         <div className="partners__group" key={group.key}>
