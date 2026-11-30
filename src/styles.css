@@ -382,3 +382,12 @@ em, .accent-text { color: var(--hl); }
 .btn:hover { box-shadow: none; }
 .btn::after { display: none; }
 .card::before, .place::before { display: none; }
+
+/* ----- logos par segment ----- */
+.partners__lead { max-width: 56ch; margin: 0 auto 10px; color: rgba(255,255,255,0.82); }
+.partners__group { max-width: 1200px; margin: 38px auto 0; }
+.partners__cat { display: flex; align-items: center; gap: 14px; margin: 0; font: 600 0.8rem var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--hl); }
+.partners__cat::before, .partners__cat::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(115,216,209,0.5)); }
+.partners__cat::after { background: linear-gradient(270deg, transparent, rgba(115,216,209,0.5)); }
+.partners__cat small { padding: 2px 9px; border: 1px solid rgba(115,216,209,0.5); border-radius: 999px; font-size: 0.72rem; letter-spacing: 0; }
+.partners__group .partners__grid { margin-top: 18px; grid-template-columns: repeat(auto-fit, minmax(150px, 190px)); justify-content: center; }
