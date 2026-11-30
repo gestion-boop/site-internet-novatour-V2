@@ -75,9 +75,9 @@ export function OffersPage() {
             Votre établissement, votre lieu, votre savoir-faire… <em>en immersion</em>
           </h1>
           <p>
-            NovaVisio crée pour vous une visite immersive 360° professionnelle et interactive, puis votre
-            établissement est valorisé sur NovaTour. Faites découvrir votre univers avant même que vos
-            visiteurs franchissent la porte.
+            NovaVisio crée pour vous une visite immersive 360° professionnelle et interactive, puis
+            votre établissement est valorisé sur NovaTour. Faites découvrir votre univers avant même
+            que vos visiteurs franchissent la porte.
           </p>
           <p className="badge">
             <strong>Certifié Google Street View</strong> · des visites fiables et de haute qualité
@@ -172,8 +172,8 @@ export function OffersPage() {
           ))}
         </ul>
         <p className="note">
-          Professionnel ou particulier, si vous possédez un lieu ou une activité à faire découvrir, votre
-          projet a sa place sur NovaTour.
+          Professionnel ou particulier, si vous possédez un lieu ou une activité à faire découvrir,
+          votre projet a sa place sur NovaTour.
         </p>
       </section>
 

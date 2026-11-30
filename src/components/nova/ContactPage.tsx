@@ -72,8 +72,8 @@ export function ContactPage() {
         <p className="eyebrow">Une question, un projet, un lieu à valoriser ?</p>
         <h1>Besoin d’une information ? On vous rappelle.</h1>
         <p>
-          Remplissez le formulaire ci-dessous. L’équipe NovaVisio vous recontacte sous 24h ouvrées pour
-          échanger sur votre besoin et vous guider vers la solution adaptée.
+          Remplissez le formulaire ci-dessous. L’équipe NovaVisio vous recontacte sous 24h ouvrées
+          pour échanger sur votre besoin et vous guider vers la solution adaptée.
         </p>
       </section>
 
@@ -84,19 +84,31 @@ export function ContactPage() {
               <span className="success__icon">✓</span>
               <h2>Message bien envoyé</h2>
               <p>
-                Merci {formData.fullName.trim()}, l’équipe NovaVisio a bien reçu votre demande. Nous vous
-                rappellerons très prochainement.
+                Merci {formData.fullName.trim()}, l’équipe NovaVisio a bien reçu votre demande. Nous
+                vous rappellerons très prochainement.
               </p>
               <a className="btn btn--dark" href="/offres">
                 Découvrir nos offres
               </a>
             </div>
           ) : (
-            <form className="form" onSubmit={handleSubmit} action={FORM_SUBMIT_ACTION} method="POST" noValidate>
+            <form
+              className="form"
+              onSubmit={handleSubmit}
+              action={FORM_SUBMIT_ACTION}
+              method="POST"
+              noValidate
+            >
               <input type="hidden" name="_subject" value="Demande de contact — NovaTour" />
               <input type="hidden" name="_template" value="table" />
               <input type="hidden" name="_next" value="https://novatour.fr/contact?envoye=1" />
-              <input className="honeypot" type="text" name="_honey" tabIndex={-1} autoComplete="off" />
+              <input
+                className="honeypot"
+                type="text"
+                name="_honey"
+                tabIndex={-1}
+                autoComplete="off"
+              />
               <label>
                 <span>Nom complet *</span>
                 <input
@@ -176,8 +188,8 @@ export function ContactPage() {
                   aria-describedby={errors.consent ? "error-consent" : undefined}
                 />
                 <label htmlFor="contact-consent">
-                  J’accepte d’être recontacté(e) par l’équipe <b className="gold">NovaVisio</b> au sujet de ma
-                  demande.
+                  J’accepte d’être recontacté(e) par l’équipe <b className="gold">NovaVisio</b> au
+                  sujet de ma demande.
                   {error("consent")}
                 </label>
               </div>

@@ -131,7 +131,12 @@ export function SiteFooter() {
             <b className="gold">NovaVisio</b>.
           </p>
           <div className="social">
-            <a href="https://www.instagram.com/novatour.fr/" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <a
+              href="https://www.instagram.com/novatour.fr/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+            >
               <InstagramIcon />
             </a>
             <a
@@ -191,7 +196,12 @@ export function SiteFooter() {
       <div className="site-footer__bottom">
         <p>© 2026 NovaTour. Tous droits réservés.</p>
         <a href="https://www.villagebyca.com/" target="_blank" rel="noreferrer">
-          <img src="/partners/village-by-ca.png" alt="Le Village by CA — 1er accélérateur en Europe" width="77" height="30" />
+          <img
+            src="/partners/village-by-ca.png"
+            alt="Le Village by CA — 1er accélérateur en Europe"
+            width="77"
+            height="30"
+          />
         </a>
       </div>
     </footer>

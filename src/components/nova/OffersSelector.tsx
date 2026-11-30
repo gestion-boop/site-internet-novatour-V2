@@ -25,8 +25,8 @@ export function OffersSelector() {
         <p className="eyebrow">Créer votre visite virtuelle</p>
         <h2 id="venue-title">Quelle est la taille de votre lieu ?</h2>
         <p className="lead">
-          <b className="gold">La visite 360° est réalisée par NovaVisio directement chez vous.</b> La taille
-          détermine la formule adaptée.
+          <b className="gold">La visite 360° est réalisée par NovaVisio directement chez vous.</b>{" "}
+          La taille détermine la formule adaptée.
         </p>
         <div className="grid3">
           {sizes.map((item) => (
@@ -46,17 +46,23 @@ export function OffersSelector() {
           ))}
         </div>
         <p className="note">
-          ⓘ <b className="gold">Créée par NovaVisio,</b> votre fiche est ensuite diffusée sur NovaTour sous 48h.
+          ⓘ <b className="gold">Créée par NovaVisio,</b> votre fiche est ensuite diffusée sur
+          NovaTour sous 48h.
         </p>
       </section>
 
-      <section className="section section--tint reveal quote" id="devis" aria-labelledby="quote-title">
+      <section
+        className="section section--tint reveal quote"
+        id="devis"
+        aria-labelledby="quote-title"
+      >
         <div>
           <p className="eyebrow">Votre projet commence ici</p>
           <h2 id="quote-title">Natacha vous rappelle</h2>
           <p>
-            Indiquez vos coordonnées. <b className="gold">Natacha, de l’équipe NovaVisio,</b> vous contactera pour
-            comprendre votre activité, confirmer la solution et organiser la prise de vue.
+            Indiquez vos coordonnées. <b className="gold">Natacha, de l’équipe NovaVisio,</b> vous
+            contactera pour comprendre votre activité, confirmer la solution et organiser la prise
+            de vue.
           </p>
           <p className="quote__summary">
             Votre sélection : <strong>{plan}</strong> · <strong>{size}</strong>
@@ -64,7 +70,13 @@ export function OffersSelector() {
           <div className="pick" role="group" aria-label="Offre choisie">
             <span>Offre choisie</span>
             {plans.map((name) => (
-              <button type="button" key={name} className={plan === name ? "is-active" : ""} aria-pressed={plan === name} onClick={() => setPlan(name)}>
+              <button
+                type="button"
+                key={name}
+                className={plan === name ? "is-active" : ""}
+                aria-pressed={plan === name}
+                onClick={() => setPlan(name)}
+              >
                 {name}
               </button>
             ))}
@@ -72,7 +84,13 @@ export function OffersSelector() {
           <div className="pick" role="group" aria-label="Taille du lieu">
             <span>Taille du lieu</span>
             {sizes.map((item) => (
-              <button type="button" key={item.id} className={size === item.id ? "is-active" : ""} aria-pressed={size === item.id} onClick={() => setSize(item.id)}>
+              <button
+                type="button"
+                key={item.id}
+                className={size === item.id ? "is-active" : ""}
+                aria-pressed={size === item.id}
+                onClick={() => setSize(item.id)}
+              >
                 {item.id}
               </button>
             ))}
@@ -82,11 +100,19 @@ export function OffersSelector() {
           </a>
         </div>
         <form className="form card" action={`https://formsubmit.co/${CONTACT_EMAIL}`} method="POST">
-          <input type="hidden" name="_subject" value="Demande de devis NovaVisio — diffusion NovaTour" />
+          <input
+            type="hidden"
+            name="_subject"
+            value="Demande de devis NovaVisio — diffusion NovaTour"
+          />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="Offre sélectionnée" value={plan} />
           <input type="hidden" name="Taille du lieu" value={size} />
-          <input type="hidden" name="_next" value="https://novatour.fr/offres?demande=envoyee#devis" />
+          <input
+            type="hidden"
+            name="_next"
+            value="https://novatour.fr/offres?demande=envoyee#devis"
+          />
           <input className="honeypot" type="text" name="_honey" tabIndex={-1} autoComplete="off" />
           <label>
             <span>Nom complet *</span>
@@ -94,15 +120,32 @@ export function OffersSelector() {
           </label>
           <label>
             <span>Entreprise *</span>
-            <input name="Entreprise" required autoComplete="organization" placeholder="Nom de votre établissement" />
+            <input
+              name="Entreprise"
+              required
+              autoComplete="organization"
+              placeholder="Nom de votre établissement"
+            />
           </label>
           <label>
             <span>Téléphone *</span>
-            <input name="Téléphone" required type="tel" autoComplete="tel" placeholder="06 12 34 56 78" />
+            <input
+              name="Téléphone"
+              required
+              type="tel"
+              autoComplete="tel"
+              placeholder="06 12 34 56 78"
+            />
           </label>
           <label>
             <span>Email *</span>
-            <input name="email" required type="email" autoComplete="email" placeholder="marie@exemple.fr" />
+            <input
+              name="email"
+              required
+              type="email"
+              autoComplete="email"
+              placeholder="marie@exemple.fr"
+            />
           </label>
           <label className="form__wide">
             <span>Votre projet</span>
@@ -111,7 +154,8 @@ export function OffersSelector() {
           <label className="consent form__wide">
             <input type="checkbox" required name="Consentement" value="Accepté" />
             <span>
-              J’accepte d’être recontacté(e) par l’équipe <b className="gold">NovaVisio</b> au sujet de ma demande.
+              J’accepte d’être recontacté(e) par l’équipe <b className="gold">NovaVisio</b> au sujet
+              de ma demande.
             </span>
           </label>
           <button className="btn btn--gold form__wide" type="submit">

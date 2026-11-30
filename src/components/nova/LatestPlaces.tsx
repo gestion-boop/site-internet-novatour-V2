@@ -138,9 +138,15 @@ export function PlaceCard({
   return (
     <a className="place" href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
       <figure className="place__media">
-        {coverUrl ? <img alt="" loading="lazy" src={coverUrl} /> : <span className="place__empty" aria-hidden="true" />}
+        {coverUrl ? (
+          <img alt="" loading="lazy" src={coverUrl} />
+        ) : (
+          <span className="place__empty" aria-hidden="true" />
+        )}
         <span className="place__badge">360°</span>
-        {logoUrl ? <img alt={`Logo ${title}`} className="place__logo" loading="lazy" src={logoUrl} /> : null}
+        {logoUrl ? (
+          <img alt={`Logo ${title}`} className="place__logo" loading="lazy" src={logoUrl} />
+        ) : null}
       </figure>
       <div className="place__body">
         <p className="place__cat">

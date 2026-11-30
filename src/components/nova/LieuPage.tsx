@@ -30,7 +30,9 @@ export function LieuPage({ place }: { place: Place }) {
         {place.coverUrl ? (
           <div className="pagehead__visual">
             <img src={place.coverUrl} alt="" loading="eager" />
-            {place.logoUrl ? <img className="pagehead__logo" src={place.logoUrl} alt={`Logo ${place.title}`} /> : null}
+            {place.logoUrl ? (
+              <img className="pagehead__logo" src={place.logoUrl} alt={`Logo ${place.title}`} />
+            ) : null}
           </div>
         ) : null}
       </section>

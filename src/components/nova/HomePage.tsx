@@ -1,4 +1,14 @@
-import { Compass, Eye, MousePointerClick, ShieldCheck, ClipboardList, Smartphone, Globe, Share, SquarePlus } from "lucide-react";
+import {
+  Compass,
+  Eye,
+  MousePointerClick,
+  ShieldCheck,
+  ClipboardList,
+  Smartphone,
+  Globe,
+  Share,
+  SquarePlus,
+} from "lucide-react";
 import { LatestPlaces } from "./LatestPlaces";
 import { Page, SiteFooter, SiteHeader } from "./Layout";
 import { TrustedPartners } from "./TrustedPartners";
@@ -174,8 +184,20 @@ export function HomePage() {
             Ouvrir NovaTour
           </a>
         </div>
-        <a className="app__qr" href={APP_URL} target="_blank" rel="noreferrer" aria-label="Ouvrir l’application NovaTour">
-          <img alt="QR code pour ouvrir l’application NovaTour" height="220" src="/novatour-app-qr.png" width="220" loading="lazy" />
+        <a
+          className="app__qr"
+          href={APP_URL}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Ouvrir l’application NovaTour"
+        >
+          <img
+            alt="QR code pour ouvrir l’application NovaTour"
+            height="220"
+            src="/novatour-app-qr.png"
+            width="220"
+            loading="lazy"
+          />
           <strong>Scannez pour ouvrir NovaTour</strong>
           <span>Le lien s’ouvre directement sur iOS et Android.</span>
         </a>
