@@ -42,7 +42,11 @@ export function SiteHeader({ active, overHero = false }: { active?: NavKey; over
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      document.documentElement.style.setProperty("--progress", max > 0 ? String(window.scrollY / max) : "0");
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -87,6 +91,7 @@ export function SiteHeader({ active, overHero = false }: { active?: NavKey; over
       <a className="btn btn--primary header-cta" href="/offres">
         Espace professionnels
       </a>
+      <span className="scroll-progress" aria-hidden="true" />
       <button
         ref={toggleRef}
         type="button"
