@@ -15,7 +15,7 @@
   --tint: #eaf3f1;
   --line: #d9e6e4;
   --deep: #07262c;
-  --grad: radial-gradient(circle at 50% 0%, #0f6a78, var(--deep) 70%);
+  --grad: radial-gradient(ellipse 90% 70% at 50% 0%, #1d8394, #0f5560 38%, var(--deep) 85%);
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --sans: "Geist", "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
   --radius: 14px;
@@ -102,7 +102,14 @@ em { font-style: italic; color: var(--accent); }
 
 /* ----- sections ----- */
 .section { padding: clamp(70px, 9vw, 120px) clamp(20px, 6vw, 96px); }
-.section--tint { background: var(--tint); }
+.section--tint, .app { color: #fff; background: var(--grad); background-size: 140% 140%; animation: drift 14s ease-in-out infinite alternate; }
+.section--tint h2, .section--tint h3:not(.place h3), .app h2 { color: #fff; }
+.section--tint .eyebrow, .app .eyebrow { color: var(--hl); }
+.section--tint .link, .app .link { color: var(--hl); }
+.app p, .app__steps li, .section--tint .lead { color: rgba(255,255,255,0.88); }
+.app__steps svg { background: rgba(255,255,255,0.14); color: var(--hl); }
+.app .btn--dark, .btn--dark { background: linear-gradient(120deg, var(--blue), var(--accent)); }
+.section + .section:not(.section--tint):not(.app), .partners + .section { border-top: 0; }
 .section--flush { padding-top: 0; }
 .section > h2, .section > .lead { max-width: 24ch; }
 .section > .lead { max-width: 62ch; font-size: 1.1rem; color: var(--ink-soft); }
@@ -314,3 +321,6 @@ em { font-style: italic; color: var(--accent); }
 .partners__grid a:hover { transform: translateY(-6px) rotate(-1.2deg); box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
 .site-nav a, .btn { will-change: transform; }
 .btn:hover { transform: translateY(-2px); }
+.section--tint .place, .section--tint .card, .app__qr { color: var(--ink); }
+.section--tint .place h3, .app__qr strong, .app__qr h3 { color: var(--ink); }
+.app__qr span { color: var(--ink-soft); }
