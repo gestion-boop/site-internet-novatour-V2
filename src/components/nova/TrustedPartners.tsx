@@ -9,8 +9,12 @@ const CATEGORIES: { key: string; label: string }[] = [
   { key: "tourismes", label: "Tourisme" },
 ];
 
+/** Classements décidés à la main (priment sur la catégorie de l'application). */
+const OVERRIDES: Record<string, string> = { jonquieres: "hébergements" };
+
 /** La catégorie vient du lien de la fiche dans l'application (paramètre `category`). */
 function categoryOf(partner: Partner): string {
+  if (OVERRIDES[partner.id]) return OVERRIDES[partner.id];
   try {
     return (new URL(partner.href).searchParams.get("category") ?? "").toLowerCase();
   } catch {
