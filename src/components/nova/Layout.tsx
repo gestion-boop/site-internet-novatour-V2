@@ -4,10 +4,10 @@ import { APP_URL, CONTACT_EMAIL } from "./data";
 
 type NavKey = "home" | "lieux" | "contact" | "offres";
 
-const NAV: { key: NavKey | "app"; label: string; href: string; external?: boolean }[] = [
+const NAV: { key: NavKey; label: string; href: string; external?: boolean }[] = [
   { key: "home", label: "Accueil", href: "/" },
-  { key: "app", label: "Découvrir NovaTour", href: APP_URL, external: true },
   { key: "lieux", label: "Tous les lieux", href: "/lieux" },
+  { key: "offres", label: "Espace professionnels", href: "/offres" },
   { key: "contact", label: "Contact", href: "/contact" },
 ];
 
@@ -38,14 +38,19 @@ export function useReveal() {
 
 export function SiteHeader({ active, overHero = false }: { active?: NavKey; overHero?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
+  const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
+      setCompact(window.scrollY > 120);
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      document.documentElement.style.setProperty("--progress", max > 0 ? String(window.scrollY / max) : "0");
+      document.documentElement.style.setProperty(
+        "--progress",
+        max > 0 ? String(window.scrollY / max) : "0",
+      );
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -70,7 +75,9 @@ export function SiteHeader({ active, overHero = false }: { active?: NavKey; over
 
   const solid = scrolled || !overHero || open;
   return (
-    <header className={`site-header${solid ? " is-solid" : ""}`}>
+    <header
+      className={`site-header${solid ? " is-solid" : ""}${compact && !open ? " is-compact" : ""}`}
+    >
       <a className="brand" href="/" aria-label="NovaTour — accueil">
         <img src="/novatour-logo.png" alt="" width="44" height="44" />
         <span>NovaTour</span>
@@ -88,8 +95,11 @@ export function SiteHeader({ active, overHero = false }: { active?: NavKey; over
           </a>
         ))}
       </nav>
-      <a className="btn btn--primary header-cta" href="/offres">
-        Espace professionnels
+      <a className="btn btn--primary header-cta" href={APP_URL} target="_blank" rel="noreferrer">
+        Accéder à la plateforme
+      </a>
+      <a className="header-app" href={APP_URL} target="_blank" rel="noreferrer">
+        Plateforme
       </a>
       <span className="scroll-progress" aria-hidden="true" />
       <button
@@ -114,8 +124,14 @@ export function SiteHeader({ active, overHero = false }: { active?: NavKey; over
             {item.label}
           </a>
         ))}
-        <a className="btn btn--primary" href="/offres" onClick={() => setOpen(false)}>
-          Espace professionnels
+        <a
+          className="btn btn--primary"
+          href={APP_URL}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => setOpen(false)}
+        >
+          Accéder à la plateforme
         </a>
       </div>
     </header>

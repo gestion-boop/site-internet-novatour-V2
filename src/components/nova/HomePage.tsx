@@ -5,10 +5,15 @@ import {
   ShieldCheck,
   ClipboardList,
   Smartphone,
-  Globe,
-  Share,
-  SquarePlus,
+  Gift,
+  Orbit,
+  Building2,
+  Video,
 } from "lucide-react";
+import { useEffect } from "react";
+import { PlatformShowcase } from "./PlatformShowcase";
+import { Demo360 } from "./Demo360";
+import { AppInstall } from "./AppInstall";
 import { LatestPlaces } from "./LatestPlaces";
 import { Page, SiteFooter, SiteHeader } from "./Layout";
 import { TrustedPartners } from "./TrustedPartners";
@@ -35,7 +40,33 @@ const steps = [
   },
 ];
 
+/** Parallaxe légère du fond d'accueil (désactivée si l'utilisateur limite les animations). */
+function useHeroParallax() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const hero = document.querySelector<HTMLElement>(".hero");
+    if (!hero) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = Math.min(window.scrollY, window.innerHeight);
+      hero.style.setProperty("--py", `${(y * 0.18).toFixed(1)}px`);
+      hero.style.setProperty("--pc", `${(y * -0.08).toFixed(1)}px`);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+}
+
 export function HomePage() {
+  useHeroParallax();
   return (
     <Page className="home">
       <SiteHeader active="home" overHero />
@@ -49,7 +80,7 @@ export function HomePage() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-hidden="true"
         />
         <div className="hero__veil" aria-hidden="true" />
@@ -64,21 +95,22 @@ export function HomePage() {
           </p>
           <div className="hero__actions">
             <a className="btn btn--primary" href={APP_URL} target="_blank" rel="noreferrer">
-              Découvrir NovaTour
+              Accéder à la plateforme
             </a>
             <a className="btn btn--ghost" href="/offres">
               Vous êtes un professionnel ?
             </a>
           </div>
-          <ul className="chips">
+          <ul className="chips chips--key">
             <li>
-              <Smartphone aria-hidden="true" /> Sans téléchargement
+              <Gift aria-hidden="true" /> <b>100 % gratuit</b>
             </li>
             <li>
-              <Compass aria-hidden="true" /> Immersion 360°
+              <Orbit aria-hidden="true" /> <b>Immersion 360°</b>
             </li>
             <li>
-              <Eye aria-hidden="true" /> Gratuit
+              <Smartphone aria-hidden="true" /> <b>Aucun téléchargement</b> depuis une boutique
+              d’applications
             </li>
           </ul>
         </div>
@@ -88,7 +120,7 @@ export function HomePage() {
       <section className="section reveal" id="concept">
         <p className="eyebrow">Comment ça marche</p>
         <h2>Tout réuni au même endroit</h2>
-        <div className="grid3">
+        <div className="steps3">
           {steps.map((step) => (
             <article className="card step" key={step.n}>
               <span className="step__n">{step.n}</span>
@@ -102,6 +134,8 @@ export function HomePage() {
         </div>
       </section>
 
+      <PlatformShowcase />
+
       <section className="section section--tint reveal" aria-labelledby="latest-title">
         <div className="section__head">
           <div>
@@ -114,6 +148,8 @@ export function HomePage() {
         </div>
         <LatestPlaces />
       </section>
+
+      <Demo360 />
 
       <section className="band reveal" id="partenaire">
         <img className="band__bg" src="/stays/le-cosy-cuisine.webp" alt="" loading="lazy" />
@@ -130,17 +166,49 @@ export function HomePage() {
               <Eye aria-hidden="true" /> Une visite virtuelle fidèle au lieu
             </li>
             <li>
-              <ShieldCheck aria-hidden="true" /> Zéro mauvaise surprise
+              <ShieldCheck aria-hidden="true" /> Réservez en toute confiance
             </li>
             <li>
               <ClipboardList aria-hidden="true" /> Coordonnées, avis et réservation au même endroit
             </li>
           </ul>
           <div className="platforms" aria-label="Plateformes de réservation">
-            <img src="/stays/airbnb-logo.png" alt="Airbnb" height="24" loading="lazy" />
-            <img src="/stays/booking-logo.png" alt="Booking.com" height="30" loading="lazy" />
-            <img src="/stays/expedia-logo.png" alt="Expedia" height="22" loading="lazy" />
-            <img src="/stays/abritel-logo.png" alt="Abritel" height="22" loading="lazy" />
+            <span>
+              <img
+                src="/stays/airbnb-logo.png"
+                alt="Airbnb"
+                height="28"
+                width="90"
+                loading="lazy"
+              />
+            </span>
+            <span>
+              <img
+                src="/stays/booking-logo.png"
+                alt="Booking.com"
+                height="28"
+                width="110"
+                loading="lazy"
+              />
+            </span>
+            <span>
+              <img
+                src="/stays/expedia-logo.png"
+                alt="Expedia"
+                height="28"
+                width="100"
+                loading="lazy"
+              />
+            </span>
+            <span>
+              <img
+                src="/stays/abritel-logo.png"
+                alt="Abritel"
+                height="28"
+                width="100"
+                loading="lazy"
+              />
+            </span>
           </div>
           <a className="btn btn--primary" href={STAYS_URL} target="_blank" rel="noreferrer">
             Voir les locations
@@ -150,63 +218,34 @@ export function HomePage() {
 
       <TrustedPartners />
 
-      <section className="section reveal app">
-        <div className="app__copy">
-          <p className="eyebrow">L’application web</p>
-          <h2>
-            NovaTour dans votre <em>poche</em>
-          </h2>
-          <p>
-            Aucun téléchargement : ajoutez NovaTour à l’écran d’accueil de votre téléphone et lancez
-            les visites en un geste.
-          </p>
-          <ol className="app__steps">
-            <li>
-              <Globe aria-hidden="true" />
-              <span>
-                <strong>Ouvrez NovaTour</strong> dans Safari ou Chrome.
-              </span>
-            </li>
-            <li>
-              <Share aria-hidden="true" />
-              <span>
-                <strong>Appuyez sur « Partager »</strong> dans votre navigateur.
-              </span>
-            </li>
-            <li>
-              <SquarePlus aria-hidden="true" />
-              <span>
-                <strong>Ajoutez à l’écran d’accueil</strong> : l’icône apparaît.
-              </span>
-            </li>
-          </ol>
-          <a className="btn btn--dark" href={APP_URL} target="_blank" rel="noreferrer">
-            Ouvrir NovaTour
-          </a>
-        </div>
-        <a
-          className="app__qr"
-          href={APP_URL}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Ouvrir l’application NovaTour"
-        >
-          <img
-            alt="QR code pour ouvrir l’application NovaTour"
-            height="220"
-            src="/novatour-app-qr.png"
-            width="220"
-            loading="lazy"
-          />
-          <strong>Scannez pour ouvrir NovaTour</strong>
-          <span>Le lien s’ouvre directement sur iOS et Android.</span>
-        </a>
-      </section>
+      <AppInstall />
 
-      <section className="cta reveal">
-        <p className="eyebrow">Vous avez un lieu à faire découvrir ?</p>
+      <section className="cta pro reveal" id="professionnels">
+        <p className="eyebrow">Espace professionnels</p>
         <h2>Devenez visible en immersion 360°.</h2>
-        <p>Une visite créée par NovaVisio, diffusée gratuitement sur NovaTour.</p>
+        <p className="pro__lead">
+          Un duo complet pour votre établissement : <b>NovaVisio réalise</b> votre visite immersive,{" "}
+          <b>NovaTour la diffuse</b> gratuitement auprès de milliers de visiteurs.
+        </p>
+        <div className="duo">
+          <div className="duo__item">
+            <span className="duo__ico">
+              <Video aria-hidden="true" />
+            </span>
+            <strong>NovaVisio réalise</strong>
+            <small>Captation et création de votre visite 360° sur mesure.</small>
+          </div>
+          <span className="duo__plus" aria-hidden="true">
+            +
+          </span>
+          <div className="duo__item">
+            <span className="duo__ico">
+              <Building2 aria-hidden="true" />
+            </span>
+            <strong>NovaTour diffuse</strong>
+            <small>Votre lieu publié sur la plateforme, visible gratuitement.</small>
+          </div>
+        </div>
         <div className="hero__actions">
           <a className="btn btn--primary" href="/offres">
             Découvrir nos offres

@@ -74,6 +74,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "color-scheme", content: "light" },
+      { name: "theme-color", content: "#0e5560" },
+      { property: "og:locale", content: "fr_FR" },
       { title: "NovaTour — Un seul endroit pour explorer tous les autres" },
       {
         name: "description",
@@ -92,6 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/novatour-logo.png" },
+      { rel: "preload", as: "image", href: "/novatour-hero-poster.jpg", fetchPriority: "high" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

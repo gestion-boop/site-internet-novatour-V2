@@ -1,5 +1,12 @@
 export const APP_URL = "https://app.novatour.fr";
 export const STAYS_URL = "https://app.novatour.fr/?category=h%C3%A9bergements";
+/** Visite immersive réelle (Ariya, publiée via NovaVisio) utilisée pour la démonstration 360°. */
+export const DEMO_TOUR_URL =
+  "https://novavisio-studio.vercel.app/share.html?t=e1220a2cec634f1983342767c69fecde1fc217b8b89247afb451aae94cdfdcc1";
+export const DEMO_TOUR_NAME = "Ariya — Institut de bien-être, Narbonne";
+export const DEMO_TOUR_PAGE =
+  "https://app.novatour.fr/place/ariya-bien-etre-et-tradition?category=commerces&id=bcaf93c6-4286-4434-811e-862c09d70265";
+
 export const CONTACT_EMAIL = "natacha.jaillet@novavisio.fr";
 export const PHONE = "06 30 31 00 65";
 export const PHONE_HREF = "tel:+33630310065";

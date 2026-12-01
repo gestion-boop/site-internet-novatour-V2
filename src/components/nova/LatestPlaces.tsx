@@ -38,7 +38,7 @@ const fallbackPlaces: FeaturedPlace[] = [
   {
     category: "Hébergement",
     city: "Le Somail",
-    coverUrl: "/occitanie-village.png",
+    coverUrl: "/occitanie-village.webp",
     family: "stay",
     href: APP_URL,
     id: "fallback-stay",
@@ -48,7 +48,7 @@ const fallbackPlaces: FeaturedPlace[] = [
   {
     category: "Commerces",
     city: "Narbonne-Plage",
-    coverUrl: "/occitanie-marina.png",
+    coverUrl: "/occitanie-marina.webp",
     family: "shop",
     href: APP_URL,
     id: "fallback-coast",
@@ -139,7 +139,7 @@ export function PlaceCard({
     <a className="place" href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
       <figure className="place__media">
         {coverUrl ? (
-          <img alt="" loading="lazy" src={coverUrl} />
+          <img alt="" loading="lazy" decoding="async" width="640" height="400" src={coverUrl} />
         ) : (
           <span className="place__empty" aria-hidden="true" />
         )}
