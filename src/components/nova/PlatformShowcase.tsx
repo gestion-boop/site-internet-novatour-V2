@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Compass, Eye, FileText, CalendarCheck, ArrowUpRight } from "lucide-react";
 import { APP_URL } from "./data";
 
@@ -29,32 +29,11 @@ const FEATURES = [
 /** Smartphone réaliste + tablette, avec de vraies captures de NovaTour et de visites publiées. */
 export function PlatformShowcase() {
   const [step, setStep] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const root = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const node = root.current;
-    if (!node || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
-      threshold: 0.3,
-    });
-    io.observe(node);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (paused || !visible) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setStep((value) => (value + 1) % FEATURES.length), 4600);
-    return () => window.clearInterval(id);
-  }, [paused, visible]);
 
   return (
     <section
       className="section showcase reveal"
       id="plateforme"
-      ref={root}
       aria-labelledby="showcase-title"
     >
       <div className="showcase__copy">
@@ -63,14 +42,9 @@ export function PlatformShowcase() {
           L’expérience NovaTour, <em>en direct</em>
         </h2>
         <p className="lead">
-          Une interface simple, pensée pour le téléphone. Voici ce que vit un visiteur, de la
-          découverte au contact.
+          De la découverte au contact, choisissez une étape pour voir comment fonctionne NovaTour.
         </p>
-        <ol
-          className="showcase__list"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
+        <ol className="showcase__list">
           {FEATURES.map((feature, index) => (
             <li key={feature.title}>
               <button

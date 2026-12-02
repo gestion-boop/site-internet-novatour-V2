@@ -488,7 +488,7 @@ button, a, .btn { touch-action: manipulation; -webkit-tap-highlight-color: trans
 .demo { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(26px, 4vw, 60px); align-items: center; }
 .demo__switch { display: inline-flex; gap: 4px; padding: 4px; margin: 14px 0 12px; border-radius: 999px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); }
 .demo__switch button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 0; border-radius: 999px; background: transparent; color: rgba(255,255,255,0.85); font: 600 0.9rem var(--sans); cursor: pointer; transition: background 0.3s, color 0.3s; }
-.demo__switch button[aria-selected="true"] { background: linear-gradient(120deg, var(--blue), var(--accent)); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.3); }
+.demo__switch button[aria-pressed="true"] { background: linear-gradient(120deg, var(--blue), var(--accent)); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.3); }
 .demo__switch svg, .demo__hint svg { width: 17px; height: 17px; }
 .demo__hint { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; color: rgba(255,255,255,0.8); font-size: 0.92rem; }
 .demo__stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 22px; background: #07262c; box-shadow: 0 30px 70px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.14); }
@@ -590,3 +590,14 @@ button, a, .btn { touch-action: manipulation; -webkit-tap-highlight-color: trans
 }
 @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .app__visual { justify-content: center; } }
 @media (max-width: 600px) { .duo__plus { flex-basis: 100%; text-align: center; line-height: 1; } }
+
+/* Vitrine V2 : transitions sobres au toucher et avec mouvement réduit. */
+@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+  .js .reveal:not(.is-in) :is(.demo__copy, .demo__stage, .showcase__copy, .devices) {
+    opacity: 1;
+  }
+  .js .reveal.is-in :is(.demo__copy, .demo__stage, .showcase__copy, .devices),
+  .phone[data-step="1"] .scene--tour {
+    animation: none;
+  }
+}

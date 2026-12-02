@@ -43,7 +43,7 @@ const steps = [
 /** Parallaxe légère du fond d'accueil (désactivée si l'utilisateur limite les animations). */
 function useHeroParallax() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (hover: none), (max-width: 760px)").matches) return;
     const hero = document.querySelector<HTMLElement>(".hero");
     if (!hero) return;
     let frame = 0;
@@ -94,8 +94,8 @@ export function HomePage() {
             interactives, avec toutes les informations utiles au même endroit.
           </p>
           <div className="hero__actions">
-            <a className="btn btn--primary" href={APP_URL} target="_blank" rel="noreferrer">
-              Accéder à la plateforme
+            <a className="btn btn--primary" href={APP_URL}>
+              Explorer les lieux en 360°
             </a>
             <a className="btn btn--ghost" href="/offres">
               Vous êtes un professionnel ?
@@ -116,6 +116,8 @@ export function HomePage() {
         </div>
         <span className="hero__scroll" aria-hidden="true" />
       </section>
+
+      <Demo360 />
 
       <section className="section reveal" id="concept">
         <p className="eyebrow">Comment ça marche</p>
@@ -148,8 +150,6 @@ export function HomePage() {
         </div>
         <LatestPlaces />
       </section>
-
-      <Demo360 />
 
       <section className="band reveal" id="partenaire">
         <img className="band__bg" src="/stays/le-cosy-cuisine.webp" alt="" loading="lazy" />

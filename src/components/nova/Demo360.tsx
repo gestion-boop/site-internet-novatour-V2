@@ -29,22 +29,20 @@ export function Demo360() {
           Une photo montre. Une visite <em>fait vivre</em>.
         </h2>
         <p className="lead">
-          Comparez une photographie classique et une vraie visite NovaTour : on regarde partout, on
-          se déplace, on ressent le lieu avant d’y aller.
+          Même lieu, deux façons de le découvrir. Lancez la visite d’Ariya et glissez pour voir ce
+          que la photo ne montre pas.
         </p>
-        <div className="demo__switch" role="tablist" aria-label="Type de contenu">
+        <div className="demo__switch" role="group" aria-label="Type de contenu">
           <button
             type="button"
-            role="tab"
-            aria-selected={mode === "photo"}
+            aria-pressed={mode === "photo"}
             onClick={() => setMode("photo")}
           >
             <ImageIcon aria-hidden="true" /> Photo classique
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={mode === "tour"}
+            aria-pressed={mode === "tour"}
             onClick={() => setMode("tour")}
           >
             <Orbit aria-hidden="true" /> Visite NovaTour
@@ -54,11 +52,23 @@ export function Demo360() {
           <MousePointer2 aria-hidden="true" /> Dans la visite, glissez pour regarder autour de vous.
         </p>
         <a className="link" href={DEMO_TOUR_PAGE} target="_blank" rel="noreferrer">
-          Voir la fiche sur NovaTour →
+          Voir la fiche d’Ariya sur NovaTour →
         </a>
       </div>
 
       <div className={`demo__stage${full ? " is-full" : ""}`}>
+        <button
+          type="button"
+          className="demo__full"
+          onClick={() => {
+            setMode("tour");
+            setFull((value) => !value);
+          }}
+          aria-label={full ? "Quitter le plein écran" : "Afficher en plein écran"}
+        >
+          {full ? <Minimize2 aria-hidden="true" /> : <Maximize2 aria-hidden="true" />}
+          <span>{full ? "Fermer" : "Plein écran"}</span>
+        </button>
         {mode === "photo" ? (
           <img
             className="demo__photo"
@@ -85,18 +95,6 @@ export function Demo360() {
             <Orbit aria-hidden="true" /> Lancer la visite 360°
           </button>
         ) : null}
-        <button
-          type="button"
-          className="demo__full"
-          onClick={() => {
-            setMode("tour");
-            setFull((value) => !value);
-          }}
-          aria-label={full ? "Quitter le plein écran" : "Afficher en plein écran"}
-        >
-          {full ? <Minimize2 aria-hidden="true" /> : <Maximize2 aria-hidden="true" />}
-          <span>{full ? "Fermer" : "Plein écran"}</span>
-        </button>
       </div>
     </section>
   );
