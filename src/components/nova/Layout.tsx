@@ -231,5 +231,5 @@ export function SiteFooter() {
 
 export function Page({ children, className = "" }: { children: ReactNode; className?: string }) {
   useReveal();
-  return <main className={className}>{children}</main>;
+  return <main className={["nova-page", className].filter(Boolean).join(" ")}>{children}</main>;
 }
