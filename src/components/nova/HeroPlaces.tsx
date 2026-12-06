@@ -4,6 +4,7 @@ import { ArrowUpRight, Pause, Play, SkipForward } from "lucide-react";
 const places = [
   {
     "title": "Au Bureau Narbonne",
+    "category": "restaurants",
     "label": "Restaurant · Narbonne",
     "href": "https://app.novatour.fr/place/au-bureau-narbonne?id=533d6d55-f8b3-44a4-a4b5-7424c38ac266",
     "image": "https://novatour.s3.fr-par.scw.cloud/production/place/cover/533d6d55-f8b3-44a4-a4b5-7424c38ac266.jpg",
@@ -11,6 +12,7 @@ const places = [
   },
   {
     "title": "Côte du Midi · Le Somail",
+    "category": "tourisme",
     "label": "Office de tourisme · Le Somail",
     "href": "https://app.novatour.fr/place/office-de-tourisme-le-somail?id=70a5c9f6-6114-449c-a635-fcdefbb9ac8f",
     "image": "https://novatour.s3.fr-par.scw.cloud/production/place/cover/70a5c9f6-6114-449c-a635-fcdefbb9ac8f_60fe.jpg",
@@ -18,6 +20,7 @@ const places = [
   },
   {
     "title": "Wigwam & Spa · Camping Figurotta",
+    "category": "insolite",
     "label": "Hébergement insolite · Bizanet",
     "href": "https://app.novatour.fr/place/le-wigwam-spa?id=01be85ad-cffd-4346-9f4a-97726eb493dc",
     "image": "https://novatour.s3.fr-par.scw.cloud/production/place/cover/01be85ad-cffd-4346-9f4a-97726eb493dc.jpg",
@@ -25,6 +28,7 @@ const places = [
   },
   {
     "title": "Will’s Appart",
+    "category": "appartements",
     "label": "Location saisonnière · Narbonne",
     "href": "https://app.novatour.fr/place/will-s-appart?category=h%C3%A9bergements&id=1d5351d4-8539-43ba-be0d-55dc12d9d3c6",
     "image": "https://novatour.s3.fr-par.scw.cloud/production/place/cover/1d5351d4-8539-43ba-be0d-55dc12d9d3c6.jpg",
@@ -32,24 +36,39 @@ const places = [
   },
   {
     "title": "Ariya · Bien-être et Tradition",
+    "category": "commerces",
     "label": "Institut de bien-être · Narbonne",
     "href": "https://app.novatour.fr/place/ariya-bien-etre-et-tradition?id=bcaf93c6-4286-4434-811e-862c09d70265",
     "image": "/stays/ariya-salon.webp",
     "position": "center"
   }
 ];
+const categories = [
+  ["all", "Tous"],
+  ["appartements", "Appartements"],
+  ["commerces", "Commerces"],
+  ["tourisme", "Tourisme"],
+  ["restaurants", "Restaurants"],
+  ["insolite", "Insolite"],
+] as const;
+type Category = (typeof categories)[number][0];
 const DELAY = 6200;
 
 export function HeroPlaces({ children }: { children: ReactNode }) {
   const [frame, setFrame] = useState({current: 0, previous: -1});
   const [ready, setReady] = useState([0]);
   const [playing, setPlaying] = useState(false);
+  const [category, setCategory] = useState<Category>("all");
   const [hovering, setHovering] = useState(false);
   const [visible, setVisible] = useState(true);
   const failed = useRef(new Set<number>());
+  const selection = useRef(0);
   const selected = places[frame.current];
-  const next = places.findIndex((_, i) => i > frame.current && !failed.current.has(i));
-  const nextIndex = next >= 0 ? next : places.findIndex((_, i) => !failed.current.has(i));
+  const available = places.flatMap((place, i) =>
+    (category === "all" || place.category === category) && !failed.current.has(i) ? [i] : [],
+  );
+  const canAdvance = available.length > 1;
+  const nextIndex = available.find(i => i > frame.current) ?? available[0] ?? -1;
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -66,7 +85,7 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!playing || hovering || !visible || nextIndex === frame.current || nextIndex < 0) return;
+    if (!playing || hovering || !visible || !canAdvance || nextIndex === frame.current) return;
     const timer = window.setTimeout(() => setReady((keys) => keys.includes(nextIndex) ? keys : [...keys, nextIndex]), 900);
     const advance = window.setTimeout(() => {
       const image = document.querySelector<HTMLImageElement>(`[data-hero-place="${nextIndex}"]`);
@@ -75,20 +94,37 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
       }
     }, DELAY);
     return () => { window.clearTimeout(timer); window.clearTimeout(advance); };
-  }, [frame.current, nextIndex, playing, hovering, visible]);
+  }, [frame.current, nextIndex, playing, hovering, visible, canAdvance]);
 
-  const advanceManually = () => {
-    if (nextIndex < 0 || nextIndex === frame.current) return;
+  const showPlace = (index: number, nextCategory: Category = category) => {
+    const request = ++selection.current;
     setPlaying(false);
-    setReady((keys) => keys.includes(nextIndex) ? keys : [...keys, nextIndex]);
+    if (index < 0 || index === frame.current) {
+      setCategory(nextCategory);
+      return;
+    }
+    setReady(keys => keys.includes(index) ? keys : [...keys, index]);
     const image = new Image();
-    const go = () => setFrame((active) => ({current: nextIndex, previous: active.current}));
+    const go = () => {
+      if (request !== selection.current) return;
+      setCategory(nextCategory);
+      setFrame(active => ({current: index, previous: active.current}));
+    };
     image.onload = go;
-    image.src = places[nextIndex].image;
+    image.src = places[index].image;
     if (image.complete && image.naturalWidth) {
       image.onload = null;
       go();
     }
+  };
+
+  const selectCategory = (nextCategory: Category) => {
+    if (nextCategory === "all" || nextCategory === selected.category) {
+      showPlace(frame.current, nextCategory);
+      return;
+    }
+    const index = places.findIndex((place, i) => place.category === nextCategory && !failed.current.has(i));
+    if (index >= 0) showPlace(index, nextCategory);
   };
 
   return (
@@ -109,19 +145,26 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
         ) : null)}
       </div>
       {children}
+      <div className="hero-place-categories" role="group" aria-label="Catégories de visites">
+        {categories.map(([key, label]) => (
+          <button key={key} type="button" aria-pressed={category === key} onClick={() => selectCategory(key)}>
+            {label}
+          </button>
+        ))}
+      </div>
       <div className="hero-place-controls" onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)} onFocus={() => setHovering(true)} onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setHovering(false);
       }}>
-        <a className="hero-place-current" href={selected.href} target="_blank" rel="noreferrer" aria-live={playing ? "off" : "polite"}>
+        <a className="hero-place-current" href={selected.href} target="_blank" rel="noreferrer" aria-live={playing && canAdvance ? "off" : "polite"}>
           <small>{selected.label}</small>
           <strong>{selected.title}</strong>
           <span className="hero-place-action">Ouvrir la visite 360° <ArrowUpRight aria-hidden="true" size={20} /></span>
         </a>
         <div className="hero-place-buttons">
-          <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? "Mettre le défilement en pause" : "Lancer le défilement"}>
+          <button type="button" disabled={!canAdvance} onClick={() => setPlaying(!playing)} aria-label={playing ? "Mettre le défilement en pause" : "Lancer le défilement"}>
             {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
           </button>
-          <button type="button" onClick={advanceManually} aria-label="Voir le lieu suivant">
+          <button type="button" disabled={!canAdvance} onClick={() => showPlace(nextIndex)} aria-label="Voir le lieu suivant">
             <SkipForward aria-hidden="true" />
           </button>
         </div>

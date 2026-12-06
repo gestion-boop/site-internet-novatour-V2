@@ -233,8 +233,9 @@ main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
   margin-top: 6px;
   padding: 8px clamp(13px, 2vw, 24px);
   border-radius: 12px;
-  background: #d5fff3;
-  color: #0a3335;
+  background: linear-gradient(110deg, #15385f, #10586a);
+  border: 1px solid #81c9dd;
+  color: #fff;
   font-size: clamp(0.94rem, 1.3vw, 1.17rem);
   font-weight: 780;
   line-height: 1.2;
@@ -242,7 +243,7 @@ main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
   box-shadow: 0 8px 26px #04141860;
 }
 .hero-place-action svg { flex: 0 0 auto; }
-.hero-place-current:is(:hover, :focus-visible) .hero-place-action { background: white; }
+.hero-place-current:is(:hover, :focus-visible) .hero-place-action { background: linear-gradient(110deg, #1d4877, #176b7e); }
 .hero-place-buttons { display: flex; align-items: center; gap: 6px; }
 .hero-place-buttons button {
   display: grid;
@@ -280,4 +281,38 @@ main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-places-backdrop img { transition: none; }
+}
+
+/* Category shortcuts filter the existing full-bleed carousel. */
+.hero-place-categories {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: min(57vw, 890px);
+}
+.hero-place-categories button {
+  min-height: 42px;
+  border: 1px solid #b2ddeb80;
+  border-radius: 999px;
+  padding: 6px 13px;
+  background: #0b2433e8;
+  color: #fff;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 680;
+  cursor: pointer;
+}
+.hero-place-categories button:hover { background: #1d485d; }
+.hero-place-categories button[aria-pressed="true"] {
+  border-color: #9de8ef;
+  background: #19536c;
+  box-shadow: inset 0 -2px 0 #9de8ef;
+}
+.hero-place-categories button:focus-visible { outline: 2px solid #b8eff4; outline-offset: 3px; }
+.hero-place-buttons button:disabled { opacity: .43; cursor: default; }
+@media (max-width: 900px) {
+  .hero-place-categories { max-width: 100%; }
+  .hero-place-categories button { min-height: 44px; }
 }
