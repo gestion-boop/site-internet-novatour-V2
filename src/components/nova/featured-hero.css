@@ -222,7 +222,27 @@ main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
 }
 .hero-place-current strong { font-size: clamp(1.05rem,2.1vw,1.65rem); line-height: 1.18; }
 .hero-place-current small { color: #daf6ed; font-size: .83rem; font-weight: 650; }
-.hero-place-current span { text-decoration: underline; text-underline-offset: .25em; font-size: .86rem; }
+.hero-place-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  gap: 8px;
+  min-height: clamp(54px, 6vw, 62px);
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 8px clamp(13px, 2vw, 24px);
+  border-radius: 12px;
+  background: #d5fff3;
+  color: #0a3335;
+  font-size: clamp(0.94rem, 1.3vw, 1.17rem);
+  font-weight: 780;
+  line-height: 1.2;
+  text-shadow: none;
+  box-shadow: 0 8px 26px #04141860;
+}
+.hero-place-action svg { flex: 0 0 auto; }
+.hero-place-current:is(:hover, :focus-visible) .hero-place-action { background: white; }
 .hero-place-buttons { display: flex; align-items: center; gap: 6px; }
 .hero-place-buttons button {
   display: grid;

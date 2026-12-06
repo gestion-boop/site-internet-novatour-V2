@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Pause, Play, SkipForward } from "lucide-react";
+import { ArrowUpRight, Pause, Play, SkipForward } from "lucide-react";
 
 const places = [
   {
@@ -21,6 +21,13 @@ const places = [
     "label": "Hébergement insolite · Bizanet",
     "href": "https://app.novatour.fr/place/le-wigwam-spa?id=01be85ad-cffd-4346-9f4a-97726eb493dc",
     "image": "https://novatour.s3.fr-par.scw.cloud/production/place/cover/01be85ad-cffd-4346-9f4a-97726eb493dc.jpg",
+    "position": "center"
+  },
+  {
+    "title": "Arc-en-Ciel · Mobilier & Déco",
+    "label": "Commerce · Narbonne",
+    "href": "https://app.novatour.fr/place/arc-en-ciel?category=commerces&id=21fe6bb0-7524-48f9-9d35-2c26f4617003",
+    "image": "https://novatour.s3.fr-par.scw.cloud/production/place/cover/21fe6bb0-7524-48f9-9d35-2c26f4617003.jpg",
     "position": "center"
   },
   {
@@ -108,7 +115,7 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
         <a className="hero-place-current" href={selected.href} target="_blank" rel="noreferrer" aria-live={playing ? "off" : "polite"}>
           <small>{selected.label}</small>
           <strong>{selected.title}</strong>
-          <span>Visiter ce lieu en 360°</span>
+          <span className="hero-place-action">Ouvrir la visite 360° <ArrowUpRight aria-hidden="true" size={20} /></span>
         </a>
         <div className="hero-place-buttons">
           <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? "Mettre le défilement en pause" : "Lancer le défilement"}>
