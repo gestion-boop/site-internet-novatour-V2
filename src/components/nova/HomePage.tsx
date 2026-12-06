@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import { SeasonalStays } from "./SeasonalStays";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "./SocialIcons";
-import { HeroTourPreview, TourPreview } from "./TourPreview";
+import { TourPreview } from "./TourPreview";
+import { HeroPlaces } from "./HeroPlaces";
 import { TrustedPartners } from "./TrustedPartners";
 
 const APP_URL = "https://app.novatour.fr";
@@ -52,21 +53,7 @@ export function HomePage() {
         <MobileMenu />
       </header>
 
-      <section className="hero hero--video hero--featured" id="accueil">
-        <div className="hero-video-layer" aria-hidden="true">
-          <video
-            className="hero-video"
-            src="/novatour-hero.mp4"
-            poster="/novatour-hero-poster.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-          />
-          <div className="hero-video-overlay" />
-        </div>
-
+      <HeroPlaces>
         <div className="hero-copy">
           <h1>
             Un seul <span className="hero-accent">endroit</span> <br className="hero-br" />
@@ -98,8 +85,7 @@ export function HomePage() {
             Pour les professionnels <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <HeroTourPreview />
-      </section>
+      </HeroPlaces>
 
       <section className="discover section" aria-labelledby="discover-title">
         <div className="discover__bg" aria-hidden="true">
