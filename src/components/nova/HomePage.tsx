@@ -63,7 +63,7 @@ export function HomePage() {
           </p>
 
           <div className="hero-actions">
-            <a className="button button-primary" href={APP_URL} target="_blank" rel="noreferrer">
+            <a className="button button-primary" href="/lieux">
               <span aria-hidden="true">⌕</span>
               Trouver un lieu
             </a>

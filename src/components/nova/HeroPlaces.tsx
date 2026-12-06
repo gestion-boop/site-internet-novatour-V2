@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { CATALOG_CATEGORIES, catalogHref, isCatalogCategory } from "@/lib/catalog-categories";
 import { ArrowUpRight, BedDouble, House, Luggage, Pause, Play, ShoppingBag, SkipForward, Utensils } from "lucide-react";
 
 const places = [
@@ -81,7 +82,7 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
     if (cover?.complete) {
       setImageStates(states => states[0] ? states : {...states, 0: cover.naturalWidth ? "loaded" : "error"});
     }
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 720px)");
     const syncPreference = () => setPlaying(!preference.matches);
     const syncVisibility = () => setVisible(!document.hidden);
     syncPreference();
@@ -141,6 +142,7 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
       <div className="hero-place-controls" onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)} onFocus={() => setHovering(true)} onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setHovering(false);
       }}>
+        <div className="hero-place-details">
         <a className="hero-place-current" href={selected.href} target="_blank" rel="noreferrer" aria-live={playing && canAdvance ? "off" : "polite"}>
           <span className="hero-place-brand">
             <img className="hero-place-logo" src={selected.logo} alt="" width={50} height={50} decoding="async" />
@@ -156,6 +158,12 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
           </span>
           <span className="hero-place-action">Ouvrir la visite 360° <ArrowUpRight aria-hidden="true" size={20} /></span>
         </a>
+        {isCatalogCategory(selected.category) && (
+          <a className="hero-catalog-link" href={catalogHref(selected.category)}>
+            {CATALOG_CATEGORIES[selected.category].browse} <span aria-hidden="true">→</span>
+          </a>
+        )}
+        </div>
         <div className="hero-place-buttons">
           <button type="button" disabled={!canAdvance} onClick={() => setPlaying(!playing)} aria-label={playing ? "Mettre le défilement en pause" : "Lancer le défilement"}>
             {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}

@@ -1,14 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LieuxIndexPage } from "@/components/nova/LieuxIndexPage";
+import { isCatalogCategory, type CatalogCategory } from "@/lib/catalog-categories";
 import { fetchPublishedPlaces } from "@/lib/novatour-places";
 
 const TITLE = "Tous les lieux à visiter en 360° — NovaTour";
 const DESCRIPTION =
-  "Parcourez tous les restaurants, hébergements, commerces et professionnels d'Occitanie référencés sur NovaTour, chacun en visite immersive à 360°.";
+  "Parcourez tous les restaurants, hébergements, commerces, professionnels et lieux touristiques d'Occitanie référencés sur NovaTour, chacun en visite immersive à 360°.";
 const URL = "https://novatour.fr/lieux";
 const SOCIAL_IMAGE = "https://novatour.fr/hero-occitanie.png";
 
 export const Route = createFileRoute("/lieux/")({
+  validateSearch: (search: Record<string, unknown>): { categorie?: CatalogCategory } =>
+    isCatalogCategory(search.categorie) ? { categorie: search.categorie } : {},
   loader: async () => {
     try {
       return { places: await fetchPublishedPlaces() };
@@ -53,5 +56,6 @@ export const Route = createFileRoute("/lieux/")({
 
 function RouteComponent() {
   const { places } = Route.useLoaderData();
-  return <LieuxIndexPage places={places} />;
+  const { categorie } = Route.useSearch();
+  return <LieuxIndexPage places={places} category={categorie} />;
 }

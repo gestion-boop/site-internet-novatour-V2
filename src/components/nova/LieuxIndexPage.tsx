@@ -1,8 +1,11 @@
-import { BedDouble, House, MapPin, Play, ShoppingBag, Utensils } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { BedDouble, House, Luggage, MapPin, Play, ShoppingBag, Utensils } from "lucide-react";
 import { MobileMenu } from "./MobileMenu";
 import { MotionEffects } from "./MotionEffects";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "./SocialIcons";
 import type { Place } from "@/lib/novatour-places";
+import { CATALOG_CATEGORIES, type CatalogCategory } from "@/lib/catalog-categories";
+import "./catalog-places.css";
 
 const familyIcons = {
   pro: House,
@@ -11,7 +14,17 @@ const familyIcons = {
   stay: BedDouble,
 } as const;
 
-export function LieuxIndexPage({ places }: { places: Place[] }) {
+const filters = [
+  { key: undefined, label: "Tous", Icon: null },
+  { key: "restaurants", label: CATALOG_CATEGORIES.restaurants.label, Icon: Utensils },
+  { key: "hebergements", label: CATALOG_CATEGORIES.hebergements.label, Icon: BedDouble },
+  { key: "commerces", label: CATALOG_CATEGORIES.commerces.label, Icon: ShoppingBag },
+  { key: "professionnels", label: CATALOG_CATEGORIES.professionnels.label, Icon: House },
+  { key: "tourismes", label: CATALOG_CATEGORIES.tourismes.label, Icon: Luggage },
+] as const;
+
+export function LieuxIndexPage({ places, category }: { places: Place[]; category?: CatalogCategory }) {
+  const visiblePlaces = category ? places.filter(place => place.catalogCategory === category) : places;
   return (
     <main className="lieux-page">
       <MotionEffects />
@@ -43,19 +56,32 @@ export function LieuxIndexPage({ places }: { places: Place[] }) {
           <p className="eyebrow">NovaTour</p>
           <h1>Tous les lieux à visiter en 360°</h1>
           <p className="lieux-hero__lead">
-            Restaurants, hébergements, commerces et professionnels d’Occitanie : parcourez chaque
-            établissement en visite immersive avant même d’y mettre les pieds.
+            Choisissez un univers, puis entrez dans les lieux en 360°.
           </p>
         </div>
       </div>
 
-      <div className="lieux-body">
-        {places.length > 0 ? (
+      <div className="lieux-body catalog-places">
+        <nav className="catalog-filters" aria-label="Filtrer les lieux par catégorie">
+          {filters.map(({ key, label, Icon }) => (
+            <Link key={key ?? "all"} to="/lieux" search={key ? { categorie: key } : {}} resetScroll={false}
+              className="catalog-filter" aria-current={category === key ? "true" : undefined}>
+              {Icon && <Icon aria-hidden="true" size={17} />}{label}
+            </Link>
+          ))}
+        </nav>
+        {places.length > 0 && (
+          <p className="catalog-results" role="status">
+            {visiblePlaces.length} {visiblePlaces.length === 1 ? "lieu" : "lieux"}{category ? ` · ${CATALOG_CATEGORIES[category].label}` : ""}
+          </p>
+        )}
+        {visiblePlaces.length > 1 && <p className="catalog-swipe-hint">Balayez pour voir les autres lieux <span aria-hidden="true">→</span></p>}
+        {visiblePlaces.length > 0 ? (
           <div className="lieux-grid">
-            {places.map((place) => {
-              const FamilyIcon = place.family ? familyIcons[place.family] : null;
+            {visiblePlaces.map((place) => {
+              const FamilyIcon = place.catalogCategory === "tourismes" ? Luggage : place.family ? familyIcons[place.family] : null;
               return (
-                <a className="place-card" href={`/lieux/${place.slug}`} key={place.id}>
+                <a className="place-card" href={place.tourHref} key={place.id} target="_blank" rel="noreferrer">
                   <figure className="place-card__media">
                     {place.coverUrl ? (
                       <img
@@ -86,12 +112,9 @@ export function LieuxIndexPage({ places }: { places: Place[] }) {
                   </figure>
                   <div className="place-card__body">
                     <h2 className="place-card__title">{place.title}</h2>
-                    {place.description ? (
-                      <p className="place-card__desc">{place.description}</p>
-                    ) : null}
                     <div className="place-card__footer">
                       <span className="place-card__cta">
-                        <Play aria-hidden="true" /> Démarrer la visite
+                        <Play aria-hidden="true" /> Visiter en 360°
                       </span>
                       <span className="place-card__location">
                         <MapPin aria-hidden="true" />
@@ -103,6 +126,11 @@ export function LieuxIndexPage({ places }: { places: Place[] }) {
               );
             })}
           </div>
+        ) : places.length > 0 ? (
+          <p className="lieux-empty">
+            Aucun lieu publié dans cette catégorie pour le moment.{" "}
+            <Link to="/lieux" search={{}} resetScroll={false}>Voir tous les lieux</Link>
+          </p>
         ) : (
           <p className="lieux-empty">
             Les lieux publiés sont momentanément indisponibles. Revenez bientôt, ou explorez-les

@@ -1,3 +1,5 @@
+import type { CatalogCategory } from "./catalog-categories";
+
 const API_URL = "https://api.novatour.fr/api/v1";
 export const APP_URL = "https://app.novatour.fr";
 
@@ -12,6 +14,7 @@ export const FAMILY_LABELS: Record<PlaceFamily, string> = {
 
 export type Place = {
   category: string;
+  catalogCategory?: CatalogCategory | null;
   city: string;
   coverUrl: string | null;
   description: string | null;
@@ -93,6 +96,19 @@ function detectFamily(labels: (string | undefined)[]): PlaceFamily | null {
   return null;
 }
 
+const CATALOG_BY_FAMILY: Record<PlaceFamily, CatalogCategory> = {
+  restaurant: "restaurants",
+  stay: "hebergements",
+  shop: "commerces",
+  pro: "professionnels",
+};
+
+function catalogCategoryFor(labels: (string | undefined)[], family: PlaceFamily | null): CatalogCategory | null {
+  const normalized = labels.filter(Boolean).join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (/\btourismes?\b/.test(normalized)) return "tourismes";
+  return family ? CATALOG_BY_FAMILY[family] : null;
+}
+
 /** Récupère tous les lieux publiés de NovaTour, pour les pages SEO dédiées et le sitemap. */
 export async function fetchPublishedPlaces(): Promise<Place[]> {
   const [placesResponse, categoriesResponse] = await Promise.all([
@@ -128,15 +144,19 @@ export async function fetchPublishedPlaces(): Promise<Place[]> {
       seenSlugs.set(baseSlug, count + 1);
       const slug = count === 0 ? baseSlug : `${baseSlug}-${count + 1}`;
 
+      const labels = [
+        ...place.category.map(id => categoryRoots.get(id)),
+        ...place.category.map(id => categoryNames.get(id)),
+      ];
+      const family = detectFamily(labels);
+
       return {
+        catalogCategory: catalogCategoryFor(labels, family),
         category: place.category.map((id) => categoryNames.get(id)).find(Boolean) ?? "À découvrir",
         city: place.city || "Occitanie",
         coverUrl: place.cover_url || null,
         description: (place.description || "").trim() || null,
-        family: detectFamily([
-          ...place.category.map((id) => categoryRoots.get(id)),
-          ...place.category.map((id) => categoryNames.get(id)),
-        ]),
+        family,
         id: place.place_uuid,
         logoUrl: place.business_logo || null,
         slug,
