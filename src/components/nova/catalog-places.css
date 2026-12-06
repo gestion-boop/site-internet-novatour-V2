@@ -17,7 +17,7 @@
   text-decoration: none;
 }
 .catalog-filter:hover { background: #d6edf3; }
-.catalog-filter[aria-current="true"] { border-color: #104c62; background: #104c62; color: #fff; }
+.catalog-filter[data-selected="true"] { border-color: #104c62; background: #104c62; color: #fff; }
 .catalog-filter:focus-visible, .catalog-places .place-card:focus-visible {
   outline: 2px solid #126d91;
   outline-offset: 3px;
@@ -42,5 +42,6 @@
     padding: 4px 4px 14px;
   }
   .catalog-places .lieux-grid .place-card { scroll-snap-align: start; }
+  .catalog-places .lieux-grid:has(> .place-card:only-child) { grid-auto-columns: min(100%, 420px); }
   .catalog-swipe-hint { display: block; margin: -5px 0 10px; font-size: .86rem; color: #234655; }
 }

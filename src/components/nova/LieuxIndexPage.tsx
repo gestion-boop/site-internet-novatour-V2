@@ -58,7 +58,8 @@ export function LieuxIndexPage({ places, category }: { places: Place[]; category
         <nav className="catalog-filters" aria-label="Filtrer les lieux par catégorie">
           {filters.map(({ key, label, Icon }) => (
             <Link key={key ?? "all"} to="/lieux" search={key ? { categorie: key } : {}} resetScroll={false}
-              className="catalog-filter" aria-current={category === key ? "true" : undefined}>
+              activeOptions={{ exact: true, includeSearch: true }}
+              className="catalog-filter" data-selected={category === key ? "true" : undefined}>
               {Icon && <Icon aria-hidden="true" size={17} />}{label}
             </Link>
           ))}
