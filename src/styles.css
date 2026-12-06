@@ -9510,6 +9510,23 @@ main.offers-page .footer-brand > p {
   width: 100%;
 }
 
+.trusted-partners__logo[data-badge="round"],
+.trusted-partners__logo[data-badge="padded"] {
+  background: #fffaf0;
+  display: grid;
+  place-items: center;
+}
+
+.trusted-partners__logo[data-badge="round"] img {
+  height: 96%;
+  width: 96%;
+}
+
+.trusted-partners__logo[data-badge="padded"] img {
+  height: 76%;
+  width: 76%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .trusted-partners__scroller {
     animation: none;

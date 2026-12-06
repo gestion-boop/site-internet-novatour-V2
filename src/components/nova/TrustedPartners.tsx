@@ -6,6 +6,7 @@ type Partner = {
   id: string;
   logo: string;
   name: string;
+  badge?: "round" | "padded";
 };
 
 /** Ambiance en fond : un aperçu des univers présents sur NovaTour. */
@@ -19,6 +20,22 @@ const backdrops = [
 const BACKDROP_DELAY = 5000;
 
 const partners: Partner[] = [
+  {
+    alt: "Au Bureau Narbonne",
+    href: "https://app.novatour.fr/place/au-bureau-narbonne?id=533d6d55-f8b3-44a4-a4b5-7424c38ac266",
+    id: "au-bureau-narbonne",
+    logo: "/partners/au-bureau-narbonne.webp",
+    name: "Au Bureau Narbonne",
+    badge: "round",
+  },
+  {
+    alt: "Camping Figurotta — Wigwam & Spa",
+    href: "https://app.novatour.fr/place/le-wigwam-spa?id=01be85ad-cffd-4346-9f4a-97726eb493dc",
+    id: "camping-figurotta",
+    logo: "/partners/camping-figurotta.webp",
+    name: "Camping Figurotta",
+    badge: "padded",
+  },
   {
     alt: "Ariya — Bien-être et tradition",
     href: "https://app.novatour.fr/place/ariya-bien-etre-et-tradition?category=commerces&id=bcaf93c6-4286-4434-811e-862c09d70265",
@@ -171,6 +188,7 @@ export function TrustedPartners() {
           {loop.map((partner, loopIndex) => (
             <a
               className="trusted-partners__logo"
+              data-badge={partner.badge}
               href={partner.href}
               key={`${partner.id}-${loopIndex}`}
               target="_blank"
