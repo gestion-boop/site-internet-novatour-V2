@@ -1,4 +1,4 @@
-import { isVitrinePlaceVisible } from "./vitrine-place-visibility";
+import { isVitrinePlaceVisible, WILLS_APPART } from "./vitrine-place-visibility";
 import type { CatalogCategory } from "./catalog-categories";
 
 const API_URL = "https://api.novatour.fr/api/v1";
@@ -142,7 +142,7 @@ export async function fetchPublishedPlaces(): Promise<Place[]> {
 
   const seenSlugs = new Map<string, number>();
 
-  return (placesPayload.places ?? [])
+  const places: Place[] = (placesPayload.places ?? [])
     .filter((place) => place.published && place.place_uuid && place.place_name && isVitrinePlaceVisible(place.place_uuid))
     .map((place) => {
       const baseSlug = slugify(place.place_name);
@@ -169,6 +169,24 @@ export async function fetchPublishedPlaces(): Promise<Place[]> {
         tourHref: `${APP_URL}/place/${baseSlug}?id=${encodeURIComponent(place.place_uuid)}`,
       };
     });
+
+  if (!places.some((place) => place.id === WILLS_APPART.id || place.slug === WILLS_APPART.slug)) {
+    places.push({
+      catalogCategory: "hebergements",
+      category: WILLS_APPART.category,
+      city: WILLS_APPART.city,
+      coverUrl: WILLS_APPART.image,
+      description: "Appartement lumineux près de la gare et du centre-ville de Narbonne, avec une chambre, un salon et un balcon.",
+      family: "stay",
+      id: WILLS_APPART.id,
+      logoUrl: null,
+      slug: WILLS_APPART.slug,
+      title: WILLS_APPART.title,
+      tourHref: WILLS_APPART.href,
+    });
+  }
+
+  return places;
 }
 
 export async function fetchPlaceBySlug(slug: string): Promise<Place | null> {

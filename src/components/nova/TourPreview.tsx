@@ -1,3 +1,4 @@
+import { WILLS_APPART } from "@/lib/vitrine-place-visibility";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Compass as CompassIcon, MapPin } from "lucide-react";
 
@@ -32,6 +33,15 @@ const tours: Tour[] = [
     image: "https://novatour.s3.fr-par.scw.cloud/production/place/cover/01be85ad-cffd-4346-9f4a-97726eb493dc.jpg",
     kind: "Hébergement insolite",
     title: "Le Wigwam & spa",
+  },
+  {
+    alt: WILLS_APPART.imageAlt,
+    city: WILLS_APPART.city,
+    href: WILLS_APPART.href,
+    id: WILLS_APPART.id,
+    image: WILLS_APPART.image,
+    kind: WILLS_APPART.category,
+    title: WILLS_APPART.title,
   },
   {
     alt: "Salon voûté de l’agence ImmoSphera en visite 360°",

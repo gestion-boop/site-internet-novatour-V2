@@ -1,3 +1,4 @@
+import { WILLS_APPART } from "@/lib/vitrine-place-visibility";
 import { ArrowUpRight, Compass } from "lucide-react";
 import "./seasonal-stays.css";
 
@@ -21,6 +22,15 @@ const featuredVisits: FeaturedVisit[] = [
     id: "01be85ad-cffd-4346-9f4a-97726eb493dc",
     screenshot: "https://novatour.s3.fr-par.scw.cloud/production/place/cover/01be85ad-cffd-4346-9f4a-97726eb493dc.jpg",
     title: "Le Wigwam & spa",
+  },
+  {
+    alt: WILLS_APPART.imageAlt,
+    category: WILLS_APPART.category,
+    city: WILLS_APPART.city,
+    href: WILLS_APPART.href,
+    id: WILLS_APPART.id,
+    screenshot: WILLS_APPART.image,
+    title: WILLS_APPART.title,
   },
 ];
 
