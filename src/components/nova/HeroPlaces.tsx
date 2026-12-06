@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowUpRight, BedDouble, House, Luggage, Pause, Play, ShoppingBag, SkipForward, Utensils } from "lucide-react";
 
 const places = [
@@ -59,16 +59,20 @@ const DELAY = 6200;
 
 export function HeroPlaces({ children }: { children: ReactNode }) {
   const [frame, setFrame] = useState({current: 0, previous: -1});
-  const [ready, setReady] = useState([0]);
+  const [requested, setRequested] = useState([0]);
+  const [imageStates, setImageStates] = useState<Partial<Record<number, 'loaded' | 'error'>>>({});
   const [playing, setPlaying] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [visible, setVisible] = useState(true);
-  const failed = useRef(new Set<number>());
-  const selection = useRef(0);
   const selected = places[frame.current];
-  const available = places.flatMap((_, i) => failed.current.has(i) ? [] : [i]);
-  const canAdvance = available.length > 1;
-  const nextIndex = available.find(i => i > frame.current) ?? available[0] ?? -1;
+  const photoState = imageStates[frame.current];
+  const nextIndex = (frame.current + 1) % places.length;
+  const canAdvance = places.length > 1;
+
+  const enterPlace = (index: number) => {
+    setRequested(keys => keys.includes(index) ? keys : [...keys, index]);
+    setFrame(active => index === active.current ? active : {current: index, previous: active.current});
+  };
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -86,49 +90,34 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!playing || hovering || !visible || !canAdvance || nextIndex === frame.current) return;
-    const timer = window.setTimeout(() => setReady((keys) => keys.includes(nextIndex) ? keys : [...keys, nextIndex]), 900);
-    const advance = window.setTimeout(() => {
-      const image = document.querySelector<HTMLImageElement>(`[data-hero-place="${nextIndex}"]`);
-      if (image?.complete && image.naturalWidth) {
-        setFrame({current: nextIndex, previous: frame.current});
-      }
-    }, DELAY);
+    const timer = window.setTimeout(() => setRequested(keys => keys.includes(nextIndex) ? keys : [...keys, nextIndex]), 900);
+    const advance = window.setTimeout(() => enterPlace(nextIndex), DELAY);
     return () => { window.clearTimeout(timer); window.clearTimeout(advance); };
   }, [frame.current, nextIndex, playing, hovering, visible, canAdvance]);
 
   const showPlace = (index: number) => {
-    const request = ++selection.current;
+    if (index < 0) return;
     setPlaying(false);
-    if (index < 0 || index === frame.current) return;
-    setReady(keys => keys.includes(index) ? keys : [...keys, index]);
-    const image = new Image();
-    const go = () => {
-      if (request !== selection.current) return;
-      setFrame(active => ({current: index, previous: active.current}));
-    };
-    image.onload = go;
-    image.src = places[index].image;
-    if (image.complete && image.naturalWidth) {
-      image.onload = null;
-      go();
-    }
+    enterPlace(index);
   };
 
 
   return (
     <section className="hero hero--video hero--featured hero--places" id="accueil">
       <div className="hero-places-backdrop" aria-hidden="true">
-        {places.map((place, index) => ready.includes(index) ? (
+        {places.map((place, index) => requested.includes(index) && imageStates[index] !== "error" ? (
           <img
             alt=""
             key={place.href}
             src={place.image}
             data-hero-place={index}
-            className={index === frame.current ? "is-current" : index === frame.previous ? "is-previous" : ""}
+            className={index === frame.current && imageStates[index] === "loaded" ? "is-current"
+              : index === frame.previous && photoState === "loaded" && imageStates[index] === "loaded" ? "is-previous" : ""}
             style={{objectPosition: place.position}}
             fetchPriority={index === 0 ? "high" : "low"}
             decoding="async"
-            onError={() => { failed.current.add(index); setReady((keys) => keys.filter((i) => i !== index)); }}
+            onLoad={() => setImageStates(states => states[index] === "loaded" ? states : {...states, [index]: "loaded"})}
+            onError={() => setImageStates(states => states[index] === "error" ? states : {...states, [index]: "error"})}
           />
         ) : null)}
       </div>
@@ -151,6 +140,11 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
             <span className="hero-place-brand-copy">
               <small>{selected.label}</small>
               <strong>{selected.title}</strong>
+              {photoState !== "loaded" && (
+                <span className="hero-place-photo-status">
+                  {photoState === "error" ? "Photo indisponible" : "Chargement de la photo…"}
+                </span>
+              )}
             </span>
           </span>
           <span className="hero-place-action">Ouvrir la visite 360° <ArrowUpRight aria-hidden="true" size={20} /></span>

@@ -338,3 +338,19 @@ main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
   .hero-place-categories button { min-height: 44px; }
   .hero-place-logo { width: 41px; height: 41px; }
 }
+
+/* A feathered backdrop protects the place name without adding a card. */
+.hero-place-controls::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -42px -62px -34px -42px;
+  background: radial-gradient(ellipse at 48% 55%, #04131bef 7%, #04131bba 41%, transparent 76%);
+}
+.hero-place-photo-status {
+  color: #dcecf2;
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
