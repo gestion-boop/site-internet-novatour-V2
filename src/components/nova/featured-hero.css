@@ -283,36 +283,58 @@ main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
   .hero-places-backdrop img { transition: none; }
 }
 
-/* Category shortcuts filter the existing full-bleed carousel. */
+/* Rounded shortcuts echo the category picker on the NovaTour app. */
 .hero-place-categories {
   position: relative;
   z-index: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  max-width: min(57vw, 890px);
+  gap: 8px;
+  max-width: min(64vw, 890px);
 }
 .hero-place-categories button {
-  min-height: 42px;
-  border: 1px solid #b2ddeb80;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  border: 1px solid #fff3;
   border-radius: 999px;
-  padding: 6px 13px;
-  background: #0b2433e8;
+  padding: 8px clamp(13px, 1.15vw, 19px);
+  background: #d3c7ba42;
   color: #fff;
+  backdrop-filter: blur(7px);
   font: inherit;
-  font-size: .86rem;
-  font-weight: 680;
+  font-size: clamp(.85rem, 1.15vw, 1.02rem);
+  font-weight: 720;
+  line-height: 1.2;
   cursor: pointer;
 }
-.hero-place-categories button:hover { background: #1d485d; }
+.hero-place-categories button svg { flex: 0 0 auto; }
+.hero-place-categories button:hover { background: #fff5; }
 .hero-place-categories button[aria-pressed="true"] {
-  border-color: #9de8ef;
-  background: #19536c;
-  box-shadow: inset 0 -2px 0 #9de8ef;
+  border-color: #fff;
+  background: #fff;
+  color: #29568f;
 }
 .hero-place-categories button:focus-visible { outline: 2px solid #b8eff4; outline-offset: 3px; }
 .hero-place-buttons button:disabled { opacity: .43; cursor: default; }
+.hero-place-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-place-brand-copy { display: grid; gap: 3px; min-width: 0; }
+.hero-place-logo {
+  flex: 0 0 auto;
+  width: 50px;
+  height: 50px;
+  padding: 4px;
+  object-fit: contain;
+  border-radius: 11px;
+  background: #fafafa;
+}
 @media (max-width: 900px) {
   .hero-place-categories { max-width: 100%; }
   .hero-place-categories button { min-height: 44px; }
+  .hero-place-logo { width: 41px; height: 41px; }
 }

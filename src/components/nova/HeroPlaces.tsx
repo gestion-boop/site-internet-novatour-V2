@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight, Pause, Play, SkipForward } from "lucide-react";
+import { ArrowUpRight, BedDouble, House, Luggage, Pause, Play, ShoppingBag, SkipForward, Utensils } from "lucide-react";
 
 const places = [
   {
@@ -8,31 +8,17 @@ const places = [
     "label": "Restaurant · Narbonne",
     "href": "https://app.novatour.fr/place/au-bureau-narbonne?id=533d6d55-f8b3-44a4-a4b5-7424c38ac266",
     "image": "https://novatour.s3.fr-par.scw.cloud/production/place/cover/533d6d55-f8b3-44a4-a4b5-7424c38ac266.jpg",
-    "position": "center 49%"
-  },
-  {
-    "title": "Côte du Midi · Le Somail",
-    "category": "tourisme",
-    "label": "Office de tourisme · Le Somail",
-    "href": "https://app.novatour.fr/place/office-de-tourisme-le-somail?id=70a5c9f6-6114-449c-a635-fcdefbb9ac8f",
-    "image": "https://novatour.s3.fr-par.scw.cloud/production/place/cover/70a5c9f6-6114-449c-a635-fcdefbb9ac8f_60fe.jpg",
-    "position": "center"
+    "position": "center 49%",
+    "logo": "https://novatour.s3.fr-par.scw.cloud/production/business/logo/8943d43e-66b5-4215-94c2-528fb5096ed3.jpg"
   },
   {
     "title": "Wigwam & Spa · Camping Figurotta",
-    "category": "insolite",
+    "category": "hebergements",
     "label": "Hébergement insolite · Bizanet",
     "href": "https://app.novatour.fr/place/le-wigwam-spa?id=01be85ad-cffd-4346-9f4a-97726eb493dc",
     "image": "https://novatour.s3.fr-par.scw.cloud/production/place/cover/01be85ad-cffd-4346-9f4a-97726eb493dc.jpg",
-    "position": "center"
-  },
-  {
-    "title": "Will’s Appart",
-    "category": "appartements",
-    "label": "Location saisonnière · Narbonne",
-    "href": "https://app.novatour.fr/place/will-s-appart?category=h%C3%A9bergements&id=1d5351d4-8539-43ba-be0d-55dc12d9d3c6",
-    "image": "https://novatour.s3.fr-par.scw.cloud/production/place/cover/1d5351d4-8539-43ba-be0d-55dc12d9d3c6.jpg",
-    "position": "center 58%"
+    "position": "center",
+    "logo": "https://novatour.s3.fr-par.scw.cloud/production/business/logo/a65cd5dc-1588-45d1-a7b7-00230340de91.jpg"
   },
   {
     "title": "Ariya · Bien-être et Tradition",
@@ -40,33 +26,47 @@ const places = [
     "label": "Institut de bien-être · Narbonne",
     "href": "https://app.novatour.fr/place/ariya-bien-etre-et-tradition?id=bcaf93c6-4286-4434-811e-862c09d70265",
     "image": "/stays/ariya-salon.webp",
-    "position": "center"
+    "position": "center",
+    "logo": "/partners/ariya.webp"
+  },
+  {
+    "title": "ImmoSphera",
+    "category": "professionnels",
+    "label": "Agence immobilière · Narbonne",
+    "href": "https://app.novatour.fr/place/agence-immosphera?category=professionnels&id=36246b5e-be3e-41a8-8de5-13823d06ac94",
+    "image": "/stays/immosphera-salon.webp",
+    "position": "center",
+    "logo": "/partners/immosphera.webp"
+  },
+  {
+    "title": "Côte du Midi · Le Somail",
+    "category": "tourismes",
+    "label": "Office de tourisme · Le Somail",
+    "href": "https://app.novatour.fr/place/office-de-tourisme-le-somail?id=70a5c9f6-6114-449c-a635-fcdefbb9ac8f",
+    "image": "https://novatour.s3.fr-par.scw.cloud/production/place/cover/70a5c9f6-6114-449c-a635-fcdefbb9ac8f_60fe.jpg",
+    "position": "center",
+    "logo": "/partners/cote-du-midi.webp"
   }
 ];
 const categories = [
-  ["all", "Tous"],
-  ["appartements", "Appartements"],
-  ["commerces", "Commerces"],
-  ["tourisme", "Tourisme"],
-  ["restaurants", "Restaurants"],
-  ["insolite", "Insolite"],
+  ["restaurants", "Restaurants", Utensils],
+  ["hebergements", "Hébergements", BedDouble],
+  ["commerces", "Commerces", ShoppingBag],
+  ["professionnels", "Professionnels", House],
+  ["tourismes", "Tourismes", Luggage],
 ] as const;
-type Category = (typeof categories)[number][0];
 const DELAY = 6200;
 
 export function HeroPlaces({ children }: { children: ReactNode }) {
   const [frame, setFrame] = useState({current: 0, previous: -1});
   const [ready, setReady] = useState([0]);
   const [playing, setPlaying] = useState(false);
-  const [category, setCategory] = useState<Category>("all");
   const [hovering, setHovering] = useState(false);
   const [visible, setVisible] = useState(true);
   const failed = useRef(new Set<number>());
   const selection = useRef(0);
   const selected = places[frame.current];
-  const available = places.flatMap((place, i) =>
-    (category === "all" || place.category === category) && !failed.current.has(i) ? [i] : [],
-  );
+  const available = places.flatMap((_, i) => failed.current.has(i) ? [] : [i]);
   const canAdvance = available.length > 1;
   const nextIndex = available.find(i => i > frame.current) ?? available[0] ?? -1;
 
@@ -96,18 +96,14 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
     return () => { window.clearTimeout(timer); window.clearTimeout(advance); };
   }, [frame.current, nextIndex, playing, hovering, visible, canAdvance]);
 
-  const showPlace = (index: number, nextCategory: Category = category) => {
+  const showPlace = (index: number) => {
     const request = ++selection.current;
     setPlaying(false);
-    if (index < 0 || index === frame.current) {
-      setCategory(nextCategory);
-      return;
-    }
+    if (index < 0 || index === frame.current) return;
     setReady(keys => keys.includes(index) ? keys : [...keys, index]);
     const image = new Image();
     const go = () => {
       if (request !== selection.current) return;
-      setCategory(nextCategory);
       setFrame(active => ({current: index, previous: active.current}));
     };
     image.onload = go;
@@ -118,14 +114,6 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
     }
   };
 
-  const selectCategory = (nextCategory: Category) => {
-    if (nextCategory === "all" || nextCategory === selected.category) {
-      showPlace(frame.current, nextCategory);
-      return;
-    }
-    const index = places.findIndex((place, i) => place.category === nextCategory && !failed.current.has(i));
-    if (index >= 0) showPlace(index, nextCategory);
-  };
 
   return (
     <section className="hero hero--video hero--featured hero--places" id="accueil">
@@ -146,8 +134,10 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
       </div>
       {children}
       <div className="hero-place-categories" role="group" aria-label="Catégories de visites">
-        {categories.map(([key, label]) => (
-          <button key={key} type="button" aria-pressed={category === key} onClick={() => selectCategory(key)}>
+        {categories.map(([key, label, Icon]) => (
+          <button key={key} type="button" aria-pressed={selected.category === key}
+            onClick={() => showPlace(places.findIndex(place => place.category === key))}>
+            <Icon aria-hidden="true" size={18} />
             {label}
           </button>
         ))}
@@ -156,8 +146,13 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
         if (!event.currentTarget.contains(event.relatedTarget)) setHovering(false);
       }}>
         <a className="hero-place-current" href={selected.href} target="_blank" rel="noreferrer" aria-live={playing && canAdvance ? "off" : "polite"}>
-          <small>{selected.label}</small>
-          <strong>{selected.title}</strong>
+          <span className="hero-place-brand">
+            <img className="hero-place-logo" src={selected.logo} alt="" width={50} height={50} decoding="async" />
+            <span className="hero-place-brand-copy">
+              <small>{selected.label}</small>
+              <strong>{selected.title}</strong>
+            </span>
+          </span>
           <span className="hero-place-action">Ouvrir la visite 360° <ArrowUpRight aria-hidden="true" size={20} /></span>
         </a>
         <div className="hero-place-buttons">
