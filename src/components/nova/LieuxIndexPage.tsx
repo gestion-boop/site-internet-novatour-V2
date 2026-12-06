@@ -7,13 +7,6 @@ import type { Place } from "@/lib/novatour-places";
 import { CATALOG_CATEGORIES, type CatalogCategory } from "@/lib/catalog-categories";
 import "./catalog-places.css";
 
-const familyIcons = {
-  pro: House,
-  restaurant: Utensils,
-  shop: ShoppingBag,
-  stay: BedDouble,
-} as const;
-
 const filters = [
   { key: undefined, label: "Tous", Icon: null },
   { key: "restaurants", label: CATALOG_CATEGORIES.restaurants.label, Icon: Utensils },
@@ -77,9 +70,9 @@ export function LieuxIndexPage({ places, category }: { places: Place[]; category
         )}
         {visiblePlaces.length > 1 && <p className="catalog-swipe-hint">Balayez pour voir les autres lieux <span aria-hidden="true">→</span></p>}
         {visiblePlaces.length > 0 ? (
-          <div className="lieux-grid">
+          <div className="lieux-grid" key={category ?? "all"}>
             {visiblePlaces.map((place) => {
-              const FamilyIcon = place.catalogCategory === "tourismes" ? Luggage : place.family ? familyIcons[place.family] : null;
+              const FamilyIcon = filters.find(filter => filter.key === place.catalogCategory)?.Icon;
               return (
                 <a className="place-card" href={place.tourHref} key={place.id} target="_blank" rel="noreferrer">
                   <figure className="place-card__media">

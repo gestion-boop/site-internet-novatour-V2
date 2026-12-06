@@ -104,8 +104,13 @@ const CATALOG_BY_FAMILY: Record<PlaceFamily, CatalogCategory> = {
 };
 
 function catalogCategoryFor(labels: (string | undefined)[], family: PlaceFamily | null): CatalogCategory | null {
-  const normalized = labels.filter(Boolean).join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  if (/\btourismes?\b/.test(normalized)) return "tourismes";
+  for (const label of labels) {
+    if (!label) continue;
+    const normalized = label.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    if (/\btourismes?\b/.test(normalized)) return "tourismes";
+    const primary = detectFamily([label]);
+    if (primary) return CATALOG_BY_FAMILY[primary];
+  }
   return family ? CATALOG_BY_FAMILY[family] : null;
 }
 
@@ -145,8 +150,7 @@ export async function fetchPublishedPlaces(): Promise<Place[]> {
       const slug = count === 0 ? baseSlug : `${baseSlug}-${count + 1}`;
 
       const labels = [
-        ...place.category.map(id => categoryRoots.get(id)),
-        ...place.category.map(id => categoryNames.get(id)),
+        ...place.category.flatMap(id => [categoryRoots.get(id), categoryNames.get(id)]),
       ];
       const family = detectFamily(labels);
 
