@@ -1,0 +1,80 @@
+.seasonal-visit-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(14px, 1.65vw, 26px);
+  width: 100%;
+  min-width: 0;
+}
+.seasonal-visit {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 12px;
+  outline-offset: 5px;
+}
+.seasonal-visit__photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #102b38;
+  border-radius: 12px;
+}
+.seasonal-visit__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms ease;
+}
+.seasonal-visit:is(:hover, :focus-visible) .seasonal-visit__photo img { transform: scale(1.035); }
+.seasonal-visit:focus-visible { outline: 2px solid #b8eff4; }
+.seasonal-visit__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: #fff;
+  background: #082636e8;
+  font-size: .79rem;
+  font-weight: 720;
+}
+.seasonal-visit__caption { display: grid; gap: 5px; }
+.seasonal-visit__caption small {
+  color: #c1e6ee;
+  font-size: .78rem;
+  font-weight: 650;
+}
+.seasonal-visit__caption strong {
+  font-size: clamp(1.12rem, 1.45vw, 1.52rem);
+  line-height: 1.18;
+  font-weight: 760;
+}
+.seasonal-visit__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #a9e8f4;
+  font-size: .91rem;
+  font-weight: 650;
+}
+.seasonal-visit:is(:hover, :focus-visible) .seasonal-visit__link { text-decoration: underline; text-underline-offset: .22em; }
+@media (min-width: 901px) and (max-width: 1100px) {
+  .seasonal-visit-gallery { grid-template-columns: 1fr; }
+  .seasonal-visit__photo { aspect-ratio: 2 / 1; }
+}
+@media (max-width: 900px) { .seasonal-visit-gallery { order: 2; } }
+@media (max-width: 560px) {
+  .seasonal-visit-gallery { grid-template-columns: 1fr; gap: 22px; }
+  .seasonal-visit__photo { aspect-ratio: 3 / 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-visit__photo img { transition: none; }
+}

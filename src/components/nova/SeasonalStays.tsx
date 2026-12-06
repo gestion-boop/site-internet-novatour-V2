@@ -1,3 +1,6 @@
+import { ArrowUpRight, Compass } from "lucide-react";
+import "./seasonal-stays.css";
+
 type FeaturedVisit = {
   alt: string;
   category: string;
@@ -32,30 +35,23 @@ const featuredVisits: FeaturedVisit[] = [
 
 export function SeasonalStays() {
   return (
-    <div className="stay-phones" aria-label="Locations saisonnières à visiter en immersion">
-      {featuredVisits.map((visit, index) => (
+    <div className="seasonal-visit-gallery" role="group" aria-label="Locations saisonnières à visiter en immersion">
+      {featuredVisits.map(visit => (
         <a
-          className={`stay-phone${index % 2 === 1 ? " stay-phone--offset" : ""}`}
+          className="seasonal-visit"
           href={visit.href}
           key={visit.id}
           target="_blank"
           rel="noreferrer"
         >
-          <span className="stay-phone__frame">
-            <span className="stay-phone__notch" aria-hidden="true" />
-            <img
-              alt={visit.alt}
-              className="stay-phone__screen"
-              loading="lazy"
-              src={visit.screenshot}
-            />
+          <span className="seasonal-visit__photo">
+            <img alt={visit.alt} loading="lazy" decoding="async" src={visit.screenshot} />
+            <span className="seasonal-visit__badge"><Compass size={14} aria-hidden="true" /> 360°</span>
           </span>
-          <span className="stay-phone__caption">
-            <small>
-              {visit.category} · {visit.city}
-            </small>
+          <span className="seasonal-visit__caption">
+            <small>{visit.category} · {visit.city}</small>
             <strong>{visit.title}</strong>
-            <em>Visiter en 360° →</em>
+            <span className="seasonal-visit__link">Visiter en 360° <ArrowUpRight size={16} aria-hidden="true" /></span>
           </span>
         </a>
       ))}
