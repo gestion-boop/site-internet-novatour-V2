@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, BedDouble, House, Luggage, Pause, Play, ShoppingBag, SkipForward, Utensils } from "lucide-react";
 
 const places = [
@@ -60,6 +60,7 @@ const DELAY = 6200;
 export function HeroPlaces({ children }: { children: ReactNode }) {
   const [frame, setFrame] = useState({current: 0, previous: -1});
   const [requested, setRequested] = useState([0]);
+  const initialImage = useRef<HTMLImageElement>(null);
   const [imageStates, setImageStates] = useState<Partial<Record<number, 'loaded' | 'error'>>>({});
   const [playing, setPlaying] = useState(false);
   const [hovering, setHovering] = useState(false);
@@ -75,6 +76,11 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
+    // The server-rendered image may finish before React attaches its load event.
+    const cover = initialImage.current;
+    if (cover?.complete) {
+      setImageStates(states => states[0] ? states : {...states, 0: cover.naturalWidth ? "loaded" : "error"});
+    }
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncPreference = () => setPlaying(!preference.matches);
     const syncVisibility = () => setVisible(!document.hidden);
@@ -111,7 +117,8 @@ export function HeroPlaces({ children }: { children: ReactNode }) {
             key={place.href}
             src={place.image}
             data-hero-place={index}
-            className={index === frame.current && imageStates[index] === "loaded" ? "is-current"
+            ref={index === 0 ? initialImage : undefined}
+            className={index === frame.current && (index === 0 || imageStates[index] === "loaded") ? "is-current"
               : index === frame.previous && photoState === "loaded" && imageStates[index] === "loaded" ? "is-previous" : ""}
             style={{objectPosition: place.position}}
             fetchPriority={index === 0 ? "high" : "low"}
