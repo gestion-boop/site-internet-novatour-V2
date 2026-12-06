@@ -1,3 +1,4 @@
+import { isVitrinePlaceVisible } from "@/lib/vitrine-place-visibility";
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
@@ -127,7 +128,7 @@ export const Route = createFileRoute("/api/latest-places")({
           const version = Date.now();
 
           const places = (placesPayload.places ?? [])
-            .filter((place) => place.published && place.place_uuid && place.place_name)
+            .filter((place) => place.published && place.place_uuid && place.place_name && isVitrinePlaceVisible(place.place_uuid))
             .map((place) => ({
               category:
                 place.category.map((id) => categoryNames.get(id)).find(Boolean) ?? "À découvrir",

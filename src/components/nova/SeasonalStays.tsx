@@ -22,15 +22,6 @@ const featuredVisits: FeaturedVisit[] = [
     screenshot: "https://novatour.s3.fr-par.scw.cloud/production/place/cover/01be85ad-cffd-4346-9f4a-97726eb493dc.jpg",
     title: "Le Wigwam & spa",
   },
-  {
-    alt: "Vue de La Mezzanine de Julie",
-    category: "Hébergement",
-    city: "Narbonne",
-    href: "https://app.novatour.fr/place/la-mezzanine-de-julie?id=d6d3efcd-6cf4-48d9-be98-6c5a500ff769",
-    id: "d6d3efcd-6cf4-48d9-be98-6c5a500ff769",
-    screenshot: "https://novatour.s3.fr-par.scw.cloud/production/place/cover/d6d3efcd-6cf4-48d9-be98-6c5a500ff769.jpg",
-    title: "La Mezzanine de Julie",
-  },
 ];
 
 export function SeasonalStays() {

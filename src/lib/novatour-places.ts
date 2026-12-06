@@ -1,3 +1,4 @@
+import { isVitrinePlaceVisible } from "./vitrine-place-visibility";
 import type { CatalogCategory } from "./catalog-categories";
 
 const API_URL = "https://api.novatour.fr/api/v1";
@@ -142,7 +143,7 @@ export async function fetchPublishedPlaces(): Promise<Place[]> {
   const seenSlugs = new Map<string, number>();
 
   return (placesPayload.places ?? [])
-    .filter((place) => place.published && place.place_uuid && place.place_name)
+    .filter((place) => place.published && place.place_uuid && place.place_name && isVitrinePlaceVisible(place.place_uuid))
     .map((place) => {
       const baseSlug = slugify(place.place_name);
       const count = seenSlugs.get(baseSlug) ?? 0;

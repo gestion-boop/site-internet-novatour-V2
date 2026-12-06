@@ -34,15 +34,6 @@ const tours: Tour[] = [
     title: "Le Wigwam & spa",
   },
   {
-    alt: "Vue de La Mezzanine de Julie",
-    city: "Narbonne",
-    href: "https://app.novatour.fr/place/la-mezzanine-de-julie?id=d6d3efcd-6cf4-48d9-be98-6c5a500ff769",
-    id: "d6d3efcd-6cf4-48d9-be98-6c5a500ff769",
-    image: "https://novatour.s3.fr-par.scw.cloud/production/place/cover/d6d3efcd-6cf4-48d9-be98-6c5a500ff769.jpg",
-    kind: "Hébergement",
-    title: "La Mezzanine de Julie",
-  },
-  {
     alt: "Salon voûté de l’agence ImmoSphera en visite 360°",
     city: "Narbonne",
     href: "https://app.novatour.fr/place/agence-immosphera?category=professionnels&id=36246b5e-be3e-41a8-8de5-13823d06ac94",

@@ -15,6 +15,12 @@
   border-radius: 12px;
   outline-offset: 5px;
 }
+.seasonal-visit:only-child {
+  grid-column: 1 / -1;
+  width: min(100%, 570px);
+  justify-self: center;
+}
+.seasonal-visit:only-child .seasonal-visit__photo { aspect-ratio: 16 / 9; }
 .seasonal-visit__photo {
   position: relative;
   display: block;
