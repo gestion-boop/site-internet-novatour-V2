@@ -349,6 +349,15 @@ main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
   border-radius: 11px;
   background: #fafafa;
 }
+@media (min-width: 1260px) {
+  .hero-place-categories { gap: 7px; }
+  .hero-place-categories button {
+    gap: 6px;
+    padding-inline: 9px;
+    font-size: .86rem;
+  }
+  .hero-place-categories button svg { width: 16px; height: 16px; }
+}
 @media (max-width: 900px) {
   .hero-place-categories { max-width: 100%; }
   .hero-place-categories button { min-height: 44px; }
