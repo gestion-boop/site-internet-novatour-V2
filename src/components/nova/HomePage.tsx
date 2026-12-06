@@ -15,17 +15,17 @@ import {
 } from "lucide-react";
 import { SeasonalStays } from "./SeasonalStays";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "./SocialIcons";
-import { TourPreview } from "./TourPreview";
+import { HeroTourPreview, TourPreview } from "./TourPreview";
 import { TrustedPartners } from "./TrustedPartners";
 
 const APP_URL = "https://app.novatour.fr";
 const STAYS_URL = "https://app.novatour.fr/?category=h%C3%A9bergements";
 
 export function HomePage() {
-  const [conceptBg, setConceptBg] = useState("/stays/le-cosy-cuisine.webp");
+  const [conceptBg, setConceptBg] = useState("/stays/cascade-de-moussan.jpg");
 
   return (
-    <main>
+    <main className="novatour-home">
       <MotionEffects />
       <header className="site-header">
         <a className="brand" href="#accueil" aria-label="NovaTour — accueil">
@@ -52,7 +52,7 @@ export function HomePage() {
         <MobileMenu />
       </header>
 
-      <section className="hero hero--video" id="accueil">
+      <section className="hero hero--video hero--featured" id="accueil">
         <div className="hero-video-layer" aria-hidden="true">
           <video
             className="hero-video"
@@ -74,16 +74,13 @@ export function HomePage() {
           </h1>
           <p className="hero-intro">
             Découvrez des lieux, des expériences et des adresses à explorer en visites immersives et
-            intéractives en 360°, avec toutes les informations utiles au même endroit.
+            interactives en 360°, avec toutes les informations utiles au même endroit.
           </p>
 
           <div className="hero-actions">
             <a className="button button-primary" href={APP_URL} target="_blank" rel="noreferrer">
               <span aria-hidden="true">⌕</span>
-              Découvrir NovaTour
-            </a>
-            <a className="text-link hero-pro-link" href="/offres">
-              Vous êtes un professionnel ? Devenez visible <span aria-hidden="true">→</span>
+              Explorer les lieux en 360°
             </a>
           </div>
 
@@ -97,7 +94,11 @@ export function HomePage() {
               Immersion 360°
             </li>
           </ul>
+          <a className="hero-quiet-pro" href="/offres">
+            Pour les professionnels <span aria-hidden="true">↗</span>
+          </a>
         </div>
+        <HeroTourPreview />
       </section>
 
       <section className="discover section" aria-labelledby="discover-title">
@@ -159,7 +160,7 @@ export function HomePage() {
               <div>
                 <small>01 — Découvrir</small>
                 <strong>
-                  Découvrez autrement un lieu grâce à la visite immersive et intéractive
+                  Découvrez autrement un lieu grâce à la visite immersive et interactive
                 </strong>
               </div>
             </article>

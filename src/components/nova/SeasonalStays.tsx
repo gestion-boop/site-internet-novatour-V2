@@ -1,5 +1,3 @@
-const STAYS_URL = "https://app.novatour.fr/?category=h%C3%A9bergements";
-
 type FeaturedVisit = {
   alt: string;
   category: string;
@@ -10,29 +8,25 @@ type FeaturedVisit = {
   title: string;
 };
 
-/**
- * Visites immersives mises en avant : captures mobiles réelles de
- * l'application NovaTour. Pour ajouter une location, déposer la capture
- * (format portrait) dans public/stays et compléter cette liste.
- */
+/** Fiches actuellement publiées, avec les couvertures officielles NovaTour. */
 const featuredVisits: FeaturedVisit[] = [
   {
-    alt: "Visite immersive 360° du gîte de Jonquières : chambre lumineuse avec poutre apparente",
-    category: "Gîte",
-    city: "Jonquières",
-    href: STAYS_URL,
-    id: "jonquieres",
-    screenshot: "/stays/jonquieres-chambre.webp",
-    title: "Château de Jonquières",
+    alt: "Vue de Le Wigwam & spa",
+    category: "Hébergement insolite",
+    city: "Bizanet",
+    href: "https://app.novatour.fr/place/le-wigwam-spa?id=01be85ad-cffd-4346-9f4a-97726eb493dc",
+    id: "01be85ad-cffd-4346-9f4a-97726eb493dc",
+    screenshot: "https://novatour.s3.fr-par.scw.cloud/production/place/cover/01be85ad-cffd-4346-9f4a-97726eb493dc.jpg",
+    title: "Le Wigwam & spa",
   },
   {
-    alt: "Visite immersive 360° de l’appartement Le Cosy : cuisine ouverte et mur bleu",
-    category: "Appartement",
+    alt: "Vue de La Mezzanine de Julie",
+    category: "Hébergement",
     city: "Narbonne",
-    href: STAYS_URL,
-    id: "le-cosy",
-    screenshot: "/stays/le-cosy-mobile.webp",
-    title: "Le Cosy",
+    href: "https://app.novatour.fr/place/la-mezzanine-de-julie?id=d6d3efcd-6cf4-48d9-be98-6c5a500ff769",
+    id: "d6d3efcd-6cf4-48d9-be98-6c5a500ff769",
+    screenshot: "https://novatour.s3.fr-par.scw.cloud/production/place/cover/d6d3efcd-6cf4-48d9-be98-6c5a500ff769.jpg",
+    title: "La Mezzanine de Julie",
   },
 ];
 

@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { BedDouble, House, ShoppingBag, Utensils } from "lucide-react";
 
-const APP_URL = "https://app.novatour.fr";
-
 type PlaceFamily = "restaurant" | "stay" | "shop" | "pro";
 
 /** Mêmes pictogrammes que les filtres de l'application NovaTour. */
@@ -27,34 +25,34 @@ type FeaturedPlace = {
 
 const fallbackPlaces: FeaturedPlace[] = [
   {
-    category: "Institut de bien-être",
+    category: "Restaurant",
     city: "Narbonne",
-    coverUrl: "/stays/ariya-salon.webp",
-    family: "shop",
-    href: "https://app.novatour.fr/place/ariya-bien-etre-et-tradition?category=commerces&id=bcaf93c6-4286-4434-811e-862c09d70265",
-    id: "fallback-ariya",
-    logoUrl: "/partners/ariya.webp",
-    title: "Ariya",
+    coverUrl: "https://novatour.s3.fr-par.scw.cloud/production/place/cover/533d6d55-f8b3-44a4-a4b5-7424c38ac266.jpg",
+    family: "restaurant",
+    href: "https://app.novatour.fr/place/au-bureau-narbonne?id=533d6d55-f8b3-44a4-a4b5-7424c38ac266",
+    id: "533d6d55-f8b3-44a4-a4b5-7424c38ac266",
+    logoUrl: "https://novatour.s3.fr-par.scw.cloud/production/business/logo/8943d43e-66b5-4215-94c2-528fb5096ed3.jpg",
+    title: "Au Bureau Narbonne",
   },
   {
-    category: "Hébergement",
-    city: "Le Somail",
-    coverUrl: "/occitanie-village.png",
+    category: "Hébergement insolite",
+    city: "Bizanet",
+    coverUrl: "https://novatour.s3.fr-par.scw.cloud/production/place/cover/01be85ad-cffd-4346-9f4a-97726eb493dc.jpg",
     family: "stay",
-    href: APP_URL,
-    id: "fallback-stay",
-    logoUrl: "/novatour-logo.png",
-    title: "Parenthèse au bord de l’eau",
+    href: "https://app.novatour.fr/place/le-wigwam-spa?id=01be85ad-cffd-4346-9f4a-97726eb493dc",
+    id: "01be85ad-cffd-4346-9f4a-97726eb493dc",
+    logoUrl: "https://novatour.s3.fr-par.scw.cloud/production/business/logo/a65cd5dc-1588-45d1-a7b7-00230340de91.jpg",
+    title: "Le Wigwam & spa",
   },
   {
-    category: "Commerces",
-    city: "Narbonne-Plage",
-    coverUrl: "/occitanie-marina.png",
-    family: "shop",
-    href: APP_URL,
-    id: "fallback-coast",
-    logoUrl: "/novatour-logo.png",
-    title: "Comptoir du littoral",
+    category: "Office de tourisme",
+    city: "Le Somail",
+    coverUrl: "https://novatour.s3.fr-par.scw.cloud/production/place/cover/70a5c9f6-6114-449c-a635-fcdefbb9ac8f_60fe.jpg",
+    family: "pro",
+    href: "https://app.novatour.fr/place/office-de-tourisme-le-somail?id=70a5c9f6-6114-449c-a635-fcdefbb9ac8f",
+    id: "70a5c9f6-6114-449c-a635-fcdefbb9ac8f",
+    logoUrl: "https://novatour.s3.fr-par.scw.cloud/production/business/logo/2fc0156c-4848-4551-a893-85c549e2189b.jpg",
+    title: "Office de Tourisme - Le Somail",
   },
 ];
 

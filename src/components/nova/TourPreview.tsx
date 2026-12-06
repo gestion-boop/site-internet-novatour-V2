@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Compass as CompassIcon, MapPin } from "lucide-react";
 
-const APP_URL = "https://app.novatour.fr";
 const AUTOPLAY_DELAY = 20000;
 
 type Tour = {
@@ -17,31 +16,31 @@ type Tour = {
 /** Aperçus 360° : un exemple par type de lieu, pour montrer la diversité de NovaTour. */
 const tours: Tour[] = [
   {
-    alt: "Cuisine ouverte de l’appartement Le Cosy en visite 360°",
-    city: "Narbonne",
-    href: "https://app.novatour.fr/place/le-cosy?category=h%C3%A9bergements&search=cosy&id=1d274a97-8e90-42c6-897f-a0928301562c",
-    id: "le-cosy",
-    image: "/stays/le-cosy-cuisine.webp",
-    kind: "Appartement",
-    title: "Le Cosy",
-  },
-  {
-    alt: "La cascade et le bassin du restaurant La Cascade de Moussan en visite 360°",
+    alt: "La cascade et le bassin du restaurant La Cascade de Moussan",
     city: "Moussan",
-    href: "https://app.novatour.fr/place/la-cascade-de-moussan?category=se+restaurer&id=84f25fd1-8892-498e-aeda-d0c7f3480753",
+    href: "https://app.novatour.fr/place/la-cascade-de-moussan?id=84f25fd1-8892-498e-aeda-d0c7f3480753",
     id: "cascade-de-moussan",
     image: "/stays/cascade-de-moussan.jpg",
     kind: "Restaurant",
     title: "La Cascade de Moussan",
   },
   {
-    alt: "Chambre du gîte de Jonquières en visite 360°",
-    city: "Jonquières",
-    href: APP_URL,
-    id: "jonquieres",
-    image: "/stays/jonquieres-chambre.webp",
-    kind: "Gîte et chambres d’hôtes",
-    title: "Château de Jonquières",
+    alt: "Vue de Le Wigwam & spa",
+    city: "Bizanet",
+    href: "https://app.novatour.fr/place/le-wigwam-spa?id=01be85ad-cffd-4346-9f4a-97726eb493dc",
+    id: "01be85ad-cffd-4346-9f4a-97726eb493dc",
+    image: "https://novatour.s3.fr-par.scw.cloud/production/place/cover/01be85ad-cffd-4346-9f4a-97726eb493dc.jpg",
+    kind: "Hébergement insolite",
+    title: "Le Wigwam & spa",
+  },
+  {
+    alt: "Vue de La Mezzanine de Julie",
+    city: "Narbonne",
+    href: "https://app.novatour.fr/place/la-mezzanine-de-julie?id=d6d3efcd-6cf4-48d9-be98-6c5a500ff769",
+    id: "d6d3efcd-6cf4-48d9-be98-6c5a500ff769",
+    image: "https://novatour.s3.fr-par.scw.cloud/production/place/cover/d6d3efcd-6cf4-48d9-be98-6c5a500ff769.jpg",
+    kind: "Hébergement",
+    title: "La Mezzanine de Julie",
   },
   {
     alt: "Salon voûté de l’agence ImmoSphera en visite 360°",
@@ -62,6 +61,24 @@ const tours: Tour[] = [
     title: "Ariya",
   },
 ];
+
+/** L’aperçu d’accueil réutilise une image authentique et la fiche publique du lieu. */
+export function HeroTourPreview() {
+  const featured = tours[0];
+  return (
+    <a className="hero-featured-tour" href={featured.href} target="_blank" rel="noreferrer">
+      <img src={featured.image} alt="" width="640" height="360" />
+      <span className="hero-featured-tour__badge"><CompassIcon aria-hidden="true" /> Aperçu 360°</span>
+      <span className="hero-featured-tour__caption">
+        <span>
+          <strong>{featured.title}</strong>
+          <small>{featured.city} · {featured.kind}</small>
+        </span>
+        <span className="hero-featured-tour__action">Ouvrir la visite <ArrowUpRight aria-hidden="true" /></span>
+      </span>
+    </a>
+  );
+}
 
 export function TourPreview({ onTourChange }: { onTourChange?: (tour: Tour) => void }) {
   const [index, setIndex] = useState(0);

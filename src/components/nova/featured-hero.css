@@ -1,0 +1,173 @@
+/* A single prominent visitor action and a true NovaTour visit, on the homepage only. */
+.hero.hero--featured {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  align-content: center;
+  gap: clamp(24px, 4vw, 72px);
+  padding-inline: max(clamp(24px, 5vw, 84px), calc((100% - 1600px) / 2));
+}
+.hero.hero--featured .hero-copy {
+  align-self: center;
+  padding-inline: 0;
+  min-width: 0;
+  transform: none;
+}
+.hero.hero--featured h1 {
+  font-size: clamp(40px, 4.65vw, 82px);
+  text-wrap: balance;
+}
+.hero.hero--featured .hero-br { display: none; }
+.hero.hero--featured .hero-video-layer {
+  background: #102b31 url("/novatour-hero-poster.jpg") center / cover no-repeat;
+}
+.hero.hero--featured .hero-video-overlay {
+  background: linear-gradient(90deg, #041318da 4%, #0719209e 55%, #07192056),
+    linear-gradient(0deg, #071920b0, transparent 64%);
+}
+.hero-quiet-pro {
+  color: #e6f4f3;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #aad7d499;
+  text-underline-offset: 0.25em;
+}
+.hero-quiet-pro:is(:hover, :focus-visible) { color: #fff; text-decoration-color: currentColor; }
+.hero-featured-tour {
+  min-width: 0;
+  min-height: 220px;
+  aspect-ratio: 1.42;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-content: end;
+  border-radius: clamp(18px, 2.2vw, 30px);
+  border: 1px solid #afe6db80;
+  color: #fff;
+  background: #102b31;
+  box-shadow: 0 24px 64px #010c1280;
+  text-decoration: none;
+}
+.hero-featured-tour::after {
+  content: "";
+  position: absolute;
+  inset: 34% 0 0;
+  z-index: -1;
+  background: linear-gradient(transparent, #041217f5 90%);
+}
+.hero-featured-tour img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-featured-tour__badge,
+.hero-featured-tour__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 750;
+}
+.hero-featured-tour__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  border-radius: 999px;
+  padding: 8px 11px;
+  color: #fff;
+  background: #052127ed;
+  border: 1px solid #afede054;
+  font-size: 0.82rem;
+}
+.hero-featured-tour svg { width: 16px; height: 16px; flex: none; }
+.hero-featured-tour__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  padding: clamp(13px, 1.6vw, 24px);
+}
+.hero-featured-tour__caption strong,
+.hero-featured-tour__caption small { display: block; }
+.hero-featured-tour__caption strong { font-size: clamp(1.05rem, 1.75vw, 1.65rem); line-height: 1.16; }
+.hero-featured-tour__caption small { margin-top: 5px; color: #d3efec; font-size: 0.85rem; }
+.hero-featured-tour__action {
+  border-radius: 999px;
+  background: #d5fff3;
+  color: #0a3335;
+  padding: 8px 11px;
+  font-size: 0.82rem;
+}
+.hero-featured-tour:is(:hover, :focus-visible) .hero-featured-tour__action { background: white; }
+.hero-featured-tour:focus-visible { outline: 3px solid #adf9e9; outline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .hero.hero--featured {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-content: start;
+    height: auto;
+    padding-inline: 20px;
+    padding-bottom: 24px !important;
+  }
+  .hero.hero--featured .hero-copy { padding: 16px 0 0 !important; }
+  .hero.hero--featured .hero-video-overlay {
+    background: linear-gradient(180deg, #05191ee8 3%, #071920bb 60%, #071920b0);
+  }
+  .hero-featured-tour { aspect-ratio: 1.75; min-height: 190px; }
+}
+
+/* Continuous full-width navigation. Internal cards retain their own styling. */
+main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
+  border: 0;
+  border-radius: 0 !important;
+  box-shadow: none;
+  width: 100% !important;
+  max-width: none;
+  margin: 0 !important;
+  height: auto;
+  scroll-margin-block: 0;
+}
+
+@media (min-width: 901px) {
+  main:is(.novatour-home, .offers-page, .contact-page) {
+    --desktop-panel-gap: 0px;
+    scroll-snap-type: y proximity;
+  }
+  main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
+    min-height: calc(var(--desktop-viewport-height, 100dvh) - var(--desktop-header-height, 86px)) !important;
+  }
+  .hero.hero--featured {
+    height: auto;
+    min-height: calc(var(--desktop-viewport-height, 100dvh) - var(--desktop-header-height, 86px));
+    padding-block: 28px;
+  }
+  .hero-featured-tour {
+    max-height: min(460px, calc(100dvh - 150px));
+  }
+}
+@media (max-width: 900px) {
+  main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
+    min-height: 0 !important;
+    padding-inline: clamp(16px, 4vw, 36px) !important;
+  }
+  main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero)::after { border-radius: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes nova-page-arrive {
+    from { opacity: 0.25; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  .hero--featured > :is(.hero-copy, .hero-featured-tour),
+  main:is(.offers-page, .contact-page) > section:first-of-type > :not([aria-hidden="true"]),
+  main:is(.lieux-page, .lieu-page) > :is(.lieux-hero, .lieu-hero) > * {
+    animation: nova-page-arrive 460ms cubic-bezier(.2, .65, .3, 1) both;
+  }
+  .hero--featured > .hero-featured-tour {
+    animation-delay: 90ms;
+  }
+}
