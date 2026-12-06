@@ -4,13 +4,11 @@ import { MobileMenu } from "./MobileMenu";
 import { MotionEffects } from "./MotionEffects";
 import {
   ClipboardList,
-  Compass,
   Eye,
   Globe,
   MousePointerClick,
   Share,
   ShieldCheck,
-  Smartphone,
   SquarePlus,
 } from "lucide-react";
 import { SeasonalStays } from "./SeasonalStays";
@@ -67,23 +65,10 @@ export function HomePage() {
           <div className="hero-actions">
             <a className="button button-primary" href={APP_URL} target="_blank" rel="noreferrer">
               <span aria-hidden="true">⌕</span>
-              Explorer les lieux en 360°
+              Trouver un lieu
             </a>
           </div>
 
-          <ul className="hero-proofs">
-            <li>
-              <Smartphone aria-hidden="true" />
-              Sans téléchargement
-            </li>
-            <li>
-              <Compass aria-hidden="true" />
-              Immersion 360°
-            </li>
-          </ul>
-          <a className="hero-quiet-pro" href="/offres">
-            Pour les professionnels <span aria-hidden="true">↗</span>
-          </a>
         </div>
       </HeroPlaces>
 
