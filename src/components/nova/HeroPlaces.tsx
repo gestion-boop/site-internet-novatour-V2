@@ -24,11 +24,11 @@ const places = [
     "position": "center"
   },
   {
-    "title": "Arc-en-Ciel · Mobilier & Déco",
-    "label": "Commerce · Narbonne",
-    "href": "https://app.novatour.fr/place/arc-en-ciel?category=commerces&id=21fe6bb0-7524-48f9-9d35-2c26f4617003",
-    "image": "https://novatour.s3.fr-par.scw.cloud/production/place/cover/21fe6bb0-7524-48f9-9d35-2c26f4617003.jpg",
-    "position": "center"
+    "title": "Will’s Appart",
+    "label": "Location saisonnière · Narbonne",
+    "href": "https://app.novatour.fr/place/will-s-appart?category=h%C3%A9bergements&id=1d5351d4-8539-43ba-be0d-55dc12d9d3c6",
+    "image": "https://novatour.s3.fr-par.scw.cloud/production/place/cover/1d5351d4-8539-43ba-be0d-55dc12d9d3c6.jpg",
+    "position": "center 58%"
   },
   {
     "title": "Ariya · Bien-être et Tradition",
