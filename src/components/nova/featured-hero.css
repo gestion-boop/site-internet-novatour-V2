@@ -203,9 +203,8 @@ main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
     linear-gradient(0deg, #061519d9, transparent 34%);
 }
 .hero-place-controls {
-  position: absolute;
-  right: max(clamp(24px, 5vw, 84px), calc((100% - 1600px) / 2));
-  bottom: clamp(22px, 5.2svh, 52px);
+  position: relative;
+  min-width: 0;
   display: flex;
   align-items: end;
   gap: 12px;
@@ -214,6 +213,7 @@ main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
 .hero-place-current {
   display: grid;
   gap: 4px;
+  min-width: 0;
   max-width: 24rem;
   color: #fff;
   text-decoration: none;
@@ -244,7 +244,7 @@ main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
 }
 .hero-place-action svg { flex: 0 0 auto; }
 .hero-place-current:is(:hover, :focus-visible) .hero-place-action { background: linear-gradient(110deg, #1d4877, #176b7e); }
-.hero-place-buttons { display: flex; align-items: center; gap: 6px; }
+.hero-place-buttons { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; }
 .hero-place-buttons button {
   display: grid;
   place-items: center;
@@ -262,9 +262,27 @@ main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
 .hero-place-current:focus-visible { outline: 2px solid #d5fff3; outline-offset: 3px; }
 
 @media (min-width: 901px) {
-  .hero.hero--places { padding-bottom: max(86px, 13svh); }
-  .hero.hero--places .hero-copy { max-width: min(57vw, 890px); }
+  .hero.hero--places {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    grid-template-rows: minmax(min-content, 1fr) auto;
+    align-content: stretch;
+    column-gap: clamp(22px, 3vw, 48px);
+    row-gap: clamp(18px, 3svh, 34px);
+    padding-block: clamp(24px, 4.5svh, 50px);
+  }
+  .hero.hero--places .hero-copy { grid-area: 1 / 1 / 2 / -1; max-width: min(57vw, 890px); }
   .hero.hero--places .hero-copy h1 { max-width: 14.8ch; }
+  .hero.hero--places .hero-place-categories {
+    grid-area: 2 / 1;
+    align-self: end;
+    max-width: none;
+  }
+  .hero.hero--places .hero-place-controls {
+    grid-area: 2 / 2;
+    align-self: end;
+    justify-self: end;
+    max-width: 100%;
+  }
 }
 @media (max-width: 900px) {
   .hero.hero--places { align-content: space-between; gap: 12px; }
@@ -272,10 +290,8 @@ main:is(.novatour-home, .offers-page, .contact-page) > section:not(.hero) {
     background: linear-gradient(180deg, #04151bec 0%, #071920a8 40%, #0719204c 67%, #04151bea 100%);
   }
   .hero-place-controls {
-    position: relative;
-    inset: auto;
     justify-content: space-between;
-    margin-top: clamp(30px, 12svh, 140px);
+    margin-top: clamp(24px, 8svh, 90px);
   }
   .hero-place-current { min-width: 0; overflow-wrap: anywhere; }
 }
